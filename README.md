@@ -9,7 +9,7 @@ compiler-solver/
 ├── compiler_solver/
 │   ├── tables.py            shared table type
 │   ├── lexical/             regex_dfa.py (algorithms), report.py (tables)
-│   ├── syntax/              grammar.py, ll1.py, derivation.py, ambiguity.py, report.py (tables)
+│   ├── syntax/              grammar.py, ll1.py, derivation.py, ambiguity.py, recursive.py, report.py (tables)
 │   └── gui/                 app.py, widgets.py, syntax_tab.py, lexical_tab.py, derivation_tab.py, diagram.py, tree.py
 ├── tests/test_basics.py
 └── examples/expr.txt
