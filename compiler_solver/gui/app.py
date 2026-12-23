@@ -2,8 +2,9 @@ import tkinter as tk
 from tkinter import ttk
 from .syntax_tab import SyntaxTab
 from .lexical_tab import LexicalTab
+from .derivation_tab import DerivationTab
 
-TABS = [SyntaxTab, LexicalTab]  # add new solvers here
+TABS = [LexicalTab, SyntaxTab, DerivationTab]  # add new solvers here
 
 
 def main():
