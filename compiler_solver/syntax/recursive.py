@@ -3,7 +3,11 @@ from .grammar import END
 
 
 def procedures(g, table):
-    lines = []
+    start = next(iter(g))
+    lines = ["main():", "    lookahead = nexttoken()", f"    {start}()",
+             f"    if lookahead != '{END}':", "        error()", "",
+             "match(t):", "    if lookahead == t:", "        lookahead = nexttoken()",
+             "    else:", "        error()", ""]
     for a, prods in g.items():
         lines.append(f"{a}():")
         word = "if"
