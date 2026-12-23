@@ -1,6 +1,6 @@
 """Turns a regex into NFA, DFA and minimal DFA tables."""
 from ..tables import Table
-from .regex_dfa import thompson, subset, minimize
+from .regex_dfa import thompson, subset, minimize, closure
 
 
 class RegexSolver:
@@ -27,6 +27,29 @@ class RegexSolver:
                             [str(sorted(s)) for s in self.sets]),
             self._dfa_table("Minimized DFA", self.min, self.group[0],
                             self.min_accept, members)]
+
+    def simulations(self, word):
+        """Step tables for the NFA, the DFA and the minimal DFA."""
+        show = lambda s: "{" + ", ".join(map(str, sorted(s))) + "}"
+        cur = closure(self.edges, [self.start])
+        rows = [["start", "", show(cur)]]
+        for c in word:
+            moved = {b for a, x, b in self.edges if a in cur and x == c}
+            cur = closure(self.edges, moved)
+            rows.append([c, show(moved), show(cur)])
+        rows.append(["end", "", "accept" if self.end in cur else "reject"])
+        out = [Table(f"NFA run: {word}", ["Read", "move", "ε-closure"], rows)]
+        for name, dfa, start, accept in (
+                ("DFA", self.dfa, 0, self.accept),
+                ("Min DFA", self.min, self.group[0], self.min_accept)):
+            s, rows = start, []
+            for i, c in enumerate(word):
+                nxt = dfa[s].get(c) if s is not None else None
+                rows.append(["-" if s is None else s, word[i:], "-" if nxt is None else nxt])
+                s = nxt
+            rows.append(["-" if s is None else s, "", "accept" if s in accept else "reject"])
+            out.append(Table(f"{name} run: {word}", ["State", "Remaining", "Next"], rows))
+        return out
 
     def graphs(self):
         """(title, edges, start, accepting states) for each automaton."""
