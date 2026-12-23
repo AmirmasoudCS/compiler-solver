@@ -45,7 +45,9 @@ class SyntaxTab(ttk.Frame):
         if not self.solver:
             self.build()
         if self.solver:
-            self.traces.append(add_table(self.results, self.solver.trace(self.input.get())))
+            text = self.input.get()
+            for table in (self.solver.descent_trace(text), self.solver.trace(text)):
+                self.traces.append(add_table(self.results, table))
 
     def clear_traces(self):
         for frame in self.traces:
