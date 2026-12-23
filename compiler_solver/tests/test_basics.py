@@ -10,6 +10,11 @@ class Basics(unittest.TestCase):
         s = LL1Solver("E -> E + T | T\nT -> T * F | F\nF -> ( E ) | id")
         self.assertEqual(s.trace(") id * + id").rows[-1][-1], "done, 2 error(s)")
 
+    def test_descent(self):
+        s = LL1Solver("E -> E + T | T\nT -> T * F | F\nF -> ( E ) | id")
+        self.assertEqual(s.descent_trace("id + id * id").rows[-1][-1], "accept")
+        self.assertIn("error", s.descent_trace("id +").rows[-1][-1])
+
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
         self.assertTrue(s.accepts("aabb"))
