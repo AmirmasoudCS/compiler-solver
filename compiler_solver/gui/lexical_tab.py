@@ -1,5 +1,6 @@
 from tkinter import ttk, messagebox
 from ..lexical.report import RegexSolver
+from .diagram import add_diagram
 from .widgets import add_table, clear, entry_row
 
 
@@ -28,6 +29,9 @@ class LexicalTab(ttk.Frame):
             clear(self.results)
             for table in solver.tables():
                 add_table(self.results, table)
+            for graph in solver.graphs():
+                add_diagram(self.results, *graph)
+            self.results.select(3)  # open on the NFA diagram
 
     def test(self):
         solver = self.solve()
