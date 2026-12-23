@@ -32,10 +32,13 @@ class LexicalTab(ttk.Frame):
             for graph in solver.graphs():
                 add_diagram(self.results, *graph)
             self.results.select(3)  # open on the NFA diagram
+        return solver
 
     def test(self):
-        solver = self.solve()
+        solver = self.build()
         if solver:
             word = self.word.get()
             verdict = "ACCEPTED" if solver.accepts(word) else "REJECTED"
             self.verdict.config(text=f"'{word}' is {verdict} by {self.regex.get()}")
+            for table in solver.simulations(word):
+                add_table(self.results, table)
