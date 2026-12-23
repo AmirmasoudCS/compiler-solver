@@ -1,4 +1,6 @@
 import unittest
+from compiler_solver.syntax.grammar import load
+from compiler_solver.syntax.ambiguity import find_ambiguous, resolve, sentences
 from compiler_solver.syntax.report import LL1Solver
 from compiler_solver.lexical.report import RegexSolver
 
@@ -12,6 +14,16 @@ class Basics(unittest.TestCase):
         s = RegexSolver("(a|b)*abb")
         self.assertTrue(s.accepts("aabb"))
         self.assertFalse(s.accepts("abab"))
+
+    def test_ambiguity(self):
+        for text in ("E -> E + E | E * E | ( E ) | id",
+                     "S -> i b t S | i b t S e S | a", "S -> S S | a"):
+            g = load(text)
+            start = next(iter(g))
+            self.assertIsNotNone(find_ambiguous(g, start))
+            new = resolve(g)[0]
+            self.assertIsNone(find_ambiguous(new, start), text)
+            self.assertEqual(set(sentences(g, start)), set(sentences(new, start)))
 
 
 if __name__ == "__main__":
