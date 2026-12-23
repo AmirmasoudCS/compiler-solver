@@ -15,6 +15,12 @@ class Basics(unittest.TestCase):
         self.assertEqual(s.descent_trace("id + id * id").rows[-1][-1], "accept")
         self.assertIn("error", s.descent_trace("id +").rows[-1][-1])
 
+    def test_numbers_and_runs(self):
+        s = LL1Solver("E -> E + T | T\nT -> T * F | F\nF -> ( E ) | id", numbered=True)
+        self.assertEqual(s.trace("id").rows[0][-1], "output 1")
+        for t in RegexSolver("(a|b)*abb").simulations("abb"):
+            self.assertEqual(t.rows[-1][-1], "accept")
+
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
         self.assertTrue(s.accepts("aabb"))
