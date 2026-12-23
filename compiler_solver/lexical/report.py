@@ -28,6 +28,13 @@ class RegexSolver:
             self._dfa_table("Minimized DFA", self.min, self.group[0],
                             self.min_accept, members)]
 
+    def graphs(self):
+        """(title, edges, start, accepting states) for each automaton."""
+        edges = lambda rows: [(i, c, t) for i, r in enumerate(rows) for c, t in r.items()]
+        return [("NFA diagram", self.edges, self.start, {self.end}),
+                ("DFA diagram", edges(self.dfa), 0, self.accept),
+                ("Min DFA diagram", edges(self.min), self.group[0], self.min_accept)]
+
     def accepts(self, word):
         s = self.group[0]
         for c in word:
