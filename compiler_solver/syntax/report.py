@@ -2,6 +2,7 @@
 from ..tables import Table
 from .grammar import END, load, remove_left_recursion, left_factor, first_follow
 from . import llk, recursive
+from .explain import explain
 from .ll1 import build_table, parse, show_prod
 
 
@@ -52,6 +53,8 @@ class LL1Solver:
                       [[a] + [cell(a, t) for t in terms] for a in g]),
                 Table("Recursive descent" + note, ["Procedures"],
                       [[line] for line in recursive.procedures(g, self.table)]),
+                Table("FIRST/FOLLOW steps", ["Set", "Adds", "Because"],
+                      explain(g, self.start)),
                 Table("LL(k) check", ["Grammar", "Result"], [
                     [name, line]
                     for name, step in (("As typed", self.steps[0][1]), ("Transformed", g))
