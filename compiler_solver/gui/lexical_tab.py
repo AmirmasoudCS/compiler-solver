@@ -17,6 +17,10 @@ class LexicalTab(ttk.Frame):
         self.results = ttk.Notebook(self)
         self.results.pack(fill="both", expand=True)
 
+    def problem(self):
+        return {"kind": "regex", "title": "Regex to DFA", "text": self.regex.get(),
+                "input": self.word.get()}
+
     def solve(self):
         try:
             return RegexSolver(self.regex.get())
