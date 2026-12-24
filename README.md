@@ -102,4 +102,4 @@ To add a solver, put the algorithm in `lexical/` or `syntax/`, return `Table` ob
 - Ambiguity cannot be decided in general. Sentences are tested up to 9 tokens, so a clean result is not a proof.
 - Automatic rewrites cover operator precedence, dangling `else` and `S -> S S`.
 - Error recovery follows panic mode: skip the token on an empty cell, pop on `sync` or a terminal mismatch.
-- Bottom-up parsing is not included.
+- Bottom-up parsing is not included (yet).

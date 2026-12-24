@@ -34,6 +34,13 @@ def load_font(size):
     return ImageFont.load_default()
 
 
+def to_hex(widget, color):
+    """Tk knows system names such as SystemButtonText; Pillow does not."""
+    if not color:
+        return None
+    return "#%02x%02x%02x" % tuple(v // 257 for v in widget.winfo_rgb(color))
+
+
 def save_png(canvas, path):
     from PIL import Image, ImageDraw
     x0, y0, x1, y1 = canvas.bbox("all")
@@ -46,13 +53,14 @@ def save_png(canvas, path):
         pts = [((nums[i] - x0 + pad) * SCALE, (nums[i + 1] - y0 + pad) * SCALE)
                for i in range(0, len(nums), 2)]
         opt = lambda name: canvas.itemcget(item, name)
+        color = lambda name: to_hex(canvas, opt(name))
         if kind == "text":
-            draw.text(pts[0], opt("text"), fill=opt("fill") or "black", font=font, anchor="mm")
+            draw.text(pts[0], opt("text"), fill=color("fill") or "black", font=font, anchor="mm")
             continue
         width = int(float(opt("width")) * SCALE)
         if kind in ("oval", "rectangle"):
             shape = draw.ellipse if kind == "oval" else draw.rectangle
-            shape(pts, fill=opt("fill") or None, outline=opt("outline") or None, width=width)
+            shape(pts, fill=color("fill"), outline=color("outline"), width=width)
         elif kind == "line":
             if opt("smooth") not in ("0", "false", ""):
                 pts = curve(pts)
