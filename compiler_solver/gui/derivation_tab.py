@@ -1,13 +1,9 @@
 import tkinter as tk
-from tkinter import ttk, messagebox
-from ..tables import Table
-from ..syntax.grammar import load, expand
-from ..syntax.derivation import parse_trees, derivation
+from tkinter import ttk
 from ..solution import solve
 from .background import run
 from .show import show
-from .widgets import add_table, clear, entry_row
-from .tree import add_tree
+from .widgets import entry_row
 
 
 class DerivationTab(ttk.Frame):
@@ -26,38 +22,8 @@ class DerivationTab(ttk.Frame):
         self.results = ttk.Notebook(self)
         self.results.pack(fill="both", expand=True)
 
-    def grammar(self):
-        try:
-            g = load(self.text.get("1.0", "end"))
-            return g, next(iter(g))
-        except Exception as e:
-            messagebox.showerror("Bad grammar", f"Write rules as  A -> x y | z\n\n{e}")
-
-    def show(self, g, start, tokens):
-        trees = parse_trees(g, start, tokens)
-        for n, tree in enumerate(trees, 1):
-            for name, right in (("Leftmost", False), ("Rightmost", True)):
-                add_table(self.results, Table(f"{name} {n}", ["Sentential form", "Apply"],
-                                              derivation(tree, right)))
-            add_tree(self.results, f"Tree {n}", tree)
-        return len(trees)
-
     def derive(self):
-        if not (found := self.grammar()):
-            return
-        clear(self.results)
-        g, start = found
-        tokens = self.input.get().split()
-        raw = self.text.get("1.0", "end")
-        if expand(raw) != raw.replace("→", "->") and len(tokens) == 1:  # compact notation
-            terms = {x for ps in g.values() for p in ps for x in p if x not in g}
-            if tokens[0] not in terms:
-                tokens = list(tokens[0])
-        count = self.show(g, start, tokens)
-        if not count:
-            messagebox.showinfo("No derivation", "The grammar does not generate this sentence.")
-        else:
-            self.results.select(0)
+        run(self, solve, (self.problem(),), lambda items: show(self.results, items))
 
     def problem(self, kind="derivation"):
         word = self.input.get() if kind == "derivation" else self.prec.get()
