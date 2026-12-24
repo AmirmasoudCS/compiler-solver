@@ -1,4 +1,5 @@
 import unittest
+from compiler_solver.syntax.llk import check
 from compiler_solver.syntax.regular import guess_dfa
 from compiler_solver.syntax.grammar import load
 from compiler_solver.syntax.ambiguity import find_ambiguous, resolve, sentences
@@ -27,6 +28,15 @@ class Basics(unittest.TestCase):
         self.assertIsNone(guess_dfa(brackets, "S"))
         self.assertIsNotNone(guess_dfa(load("S -> a S | S b | c"), "S"))
         self.assertIsNotNone(find_ambiguous(load("S -> aSbS | bSaS | ε"), "S"))
+
+    def test_llk(self):
+        last = lambda text: check(load(text), "S")[-1]
+        self.assertEqual(last("S -> a S | b"), "This grammar is LL(1).")
+        self.assertIn("Minimum k = 2", last("S -> a b | a c"))
+        self.assertIn("Minimum k = 3", last("S -> a a b | a a c"))
+        self.assertIn("left recursion", last("S -> S a | b"))
+        # LL(2) but not strong LL(2)
+        self.assertIn("Minimum k = 2", last("S -> a A a a | b A b a\nA -> b | ε"))
 
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
