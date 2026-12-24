@@ -1,4 +1,6 @@
 import unittest
+from compiler_solver.library import BUILT_IN
+from compiler_solver.solution import solve, to_markdown
 from compiler_solver.syntax.llk import check
 from compiler_solver.syntax.regular import guess_dfa
 from compiler_solver.syntax.grammar import load
@@ -43,6 +45,10 @@ class Basics(unittest.TestCase):
         self.assertTrue(s.accepts("x25"))
         self.assertFalse(s.accepts("2x"))
         self.assertTrue(s.steps()[1].rows)
+
+    def test_library(self):
+        for p in BUILT_IN:
+            self.assertTrue(to_markdown(p, solve(p)), p["title"])
 
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
