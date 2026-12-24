@@ -2,8 +2,26 @@
 EPS = "ε"
 
 
+def expand_definitions(text):
+    """'digit=[0-9]; num={digit}+' -> the last regex with names filled in."""
+    *defs, regex = [part.strip() for part in text.split(";") if part.strip()] or [""]
+    names = {}
+
+    def fill(r):
+        for name, value in names.items():
+            r = r.replace("{" + name + "}", f"({value})")
+        return r
+
+    for d in defs:
+        name, value = d.split("=", 1)
+        names[name.strip()] = fill(value.strip())
+    head, eq, tail = regex.partition("=")
+    return fill(tail.strip() if eq and head.strip().isidentifier() else regex)
+
+
 def thompson(regex):
     """Operators: | * + ? ( ) , backslash escapes, ε is the empty string."""
+    regex = expand_definitions(regex)
     edges, pos, count = [], 0, 0
 
     def state():
@@ -65,7 +83,20 @@ def thompson(regex):
         if c == "\\":
             c = take()
         a, b = state(), state()
-        link(a, b, c)
+        if c == "[" and regex[pos - 2:pos - 1] != "\\":
+            chars = []
+            while peek() not in ("]", None):
+                first = last = take()
+                if peek() == "-" and regex[pos + 1:pos + 2] not in ("]", ""):
+                    take()
+                    last = take()
+                chars += map(chr, range(ord(first), ord(last) + 1))
+            assert peek() == "]" and chars, "bad [ ] class"
+            take()
+            for ch in dict.fromkeys(chars):
+                link(a, b, ch)
+        else:
+            link(a, b, c)
         return a, b
 
     start, end = union()
