@@ -1,9 +1,9 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 from ..tables import Table
-from ..syntax.grammar import load
+from ..syntax.grammar import load, expand
 from ..syntax.derivation import parse_trees, derivation
-from ..syntax.ambiguity import find_ambiguous, resolve, sentences, MAX_LEN
+from ..syntax.analysis import analyse
 from .widgets import add_table, clear, entry_row
 from .tree import add_tree
 
@@ -44,7 +44,14 @@ class DerivationTab(ttk.Frame):
         if not (found := self.grammar()):
             return
         clear(self.results)
-        count = self.show(*found, self.input.get().split())
+        g, start = found
+        tokens = self.input.get().split()
+        raw = self.text.get("1.0", "end")
+        if expand(raw) != raw.replace("→", "->") and len(tokens) == 1:  # compact notation
+            terms = {x for ps in g.values() for p in ps for x in p if x not in g}
+            if tokens[0] not in terms:
+                tokens = list(tokens[0])
+        count = self.show(g, start, tokens)
         if not count:
             messagebox.showinfo("No derivation", "The grammar does not generate this sentence.")
         else:
@@ -55,24 +62,11 @@ class DerivationTab(ttk.Frame):
             return
         g, start = found
         clear(self.results)
-        word = find_ambiguous(g, start)
-        if word is None:
-            rows = [[f"No ambiguity found up to {MAX_LEN} tokens (not a proof)."]]
-        else:
-            rows = [[f"AMBIGUOUS. Example: {' '.join(word) or 'ε'}"]]
-            new, notes = resolve(g, self.prec.get())
-            if new == g:
-                rows.append(["No automatic fix for this pattern. Rewrite it by hand."])
-            else:
-                rows += [[n] for n in notes] + [["New grammar:"]]
-                rows += [[f"{a} -> " + " | ".join(" ".join(p) or "ε" for p in ps)]
-                         for a, ps in new.items()]
-                again = find_ambiguous(new, start)
-                same = set(sentences(g, start)) == set(sentences(new, start))
-                rows.append(["Recheck: " + ("still ambiguous" if again is not None
-                             else "no ambiguity found")
-                             + (", same short sentences" if same else ", LANGUAGE DIFFERS")])
-        add_table(self.results, Table("Verdict", ["Result"], rows))
+        self.winfo_toplevel().config(cursor="watch")
+        self.update()
+        report, word = analyse(g, start, self.prec.get())
+        self.winfo_toplevel().config(cursor="")
+        add_table(self.results, Table("Verdict", ["Analysis"], [[line] for line in report]))
         if word is not None:
             self.show(g, start, word)
             self.results.select(0)
