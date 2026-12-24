@@ -50,6 +50,15 @@ class Basics(unittest.TestCase):
         for p in BUILT_IN:
             self.assertTrue(to_markdown(p, solve(p)), p["title"])
 
+    def test_messages(self):
+        for bad, part in (("S a b", "Line 1"), ("S -> a |", "empty alternative"),
+                          ("S -> S a", "never produce")):
+            with self.assertRaisesRegex(ValueError, part):
+                LL1Solver(bad)
+        self.assertIn("'B'", LL1Solver("S -> a B").warnings[0])
+        with self.assertRaisesRegex(ValueError, "not defined"):
+            RegexSolver("{x}+")
+
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
         self.assertTrue(s.accepts("aabb"))
