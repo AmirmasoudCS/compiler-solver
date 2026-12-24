@@ -5,6 +5,7 @@ from tkinter import ttk, font
 def add_table(notebook, table):
     """Add a Table as a scrollable tab and select it."""
     frame = ttk.Frame(notebook)
+    frame.table = table  # for saving
     cols = [str(i) for i in range(len(table.header))]
     tree = ttk.Treeview(frame, columns=cols, show="headings")
     measure = font.nametofont("TkDefaultFont").measure
