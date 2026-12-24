@@ -157,6 +157,7 @@ compiler-solver/
 │   │   ├── ll1.py              # parse table and error recovery
 │   │   ├── recursive.py        # recursive descent
 │   │   ├── llk.py              # LL(k) test
+│   │   ├── validate.py         # input errors and warnings
 │   │   ├── explain.py          # FIRST and FOLLOW reasoning
 │   │   ├── derivation.py       # parse trees and derivations
 │   │   ├── ambiguity.py        # ambiguity search and rewrites
