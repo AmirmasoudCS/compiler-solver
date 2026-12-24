@@ -1,4 +1,5 @@
 import unittest
+from compiler_solver.syntax.regular import guess_dfa
 from compiler_solver.syntax.grammar import load
 from compiler_solver.syntax.ambiguity import find_ambiguous, resolve, sentences
 from compiler_solver.syntax.report import LL1Solver
@@ -20,6 +21,12 @@ class Basics(unittest.TestCase):
         self.assertEqual(s.trace("id").rows[0][-1], "output 1")
         for t in RegexSolver("(a|b)*abb").simulations("abb"):
             self.assertEqual(t.rows[-1][-1], "accept")
+
+    def test_regex_guess(self):
+        brackets = load("S -> S ( S ) S | ε")
+        self.assertIsNone(guess_dfa(brackets, "S"))
+        self.assertIsNotNone(guess_dfa(load("S -> a S | S b | c"), "S"))
+        self.assertIsNotNone(find_ambiguous(load("S -> aSbS | bSaS | ε"), "S"))
 
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
