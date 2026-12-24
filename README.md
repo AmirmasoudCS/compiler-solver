@@ -24,7 +24,8 @@ Lexical analysis · Top-down parsing · Derivations and ambiguity
 | Recursive descent | Generated procedures, `match()` and a function call trace |
 | Derivations | Leftmost and rightmost derivations with parse trees |
 | Ambiguity | Cycle, left recursion and left factoring checks, pattern rewrites and regex-based grammars |
-| Export | Diagrams and trees as PNG, tables as CSV or Markdown |
+| Export | Diagrams and trees as PNG, tables as CSV or Markdown, full solutions as Markdown |
+| Problem library | Built-in problems by topic with full solutions, plus your own |
 
 ## Getting started
 
@@ -144,6 +145,8 @@ compiler-solver/
 │
 ├── compiler_solver/
 │   ├── tables.py               # table type shared by all solvers
+│   ├── solution.py             # full solutions and Markdown export
+│   ├── library.py              # built-in and saved problems
 │   │
 │   ├── lexical/                # ── Lexical analysis ──
 │   │   ├── regex_dfa.py        # Thompson, subset construction, minimization
@@ -169,7 +172,10 @@ compiler-solver/
 │   │   ├── widgets.py          # shared controls
 │   │   ├── diagram.py          # automaton drawings
 │   │   ├── tree.py             # parse tree drawings
-│   │   └── export.py           # PNG, CSV and Markdown export
+│   │   ├── export.py           # PNG, CSV and Markdown export
+│   │   ├── library_tab.py
+│   │   ├── show.py             # displays and exports solutions
+│   │   └── background.py       # cancellable solving
 │   │
 │   └── tests/
 │       └── test_basics.py
