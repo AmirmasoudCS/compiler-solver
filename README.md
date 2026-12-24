@@ -23,7 +23,7 @@ Lexical analysis · Top-down parsing · Derivations and ambiguity
 | LL(1) parsing | Left recursion removal, left factoring, FIRST/FOLLOW, parse table, `sync` error recovery |
 | Recursive descent | Generated procedures, `match()` and a function call trace |
 | Derivations | Leftmost and rightmost derivations with parse trees |
-| Ambiguity | Bounded search for ambiguous sentences and suggested rewrites |
+| Ambiguity | Cycle, left recursion and left factoring checks, pattern rewrites and regex-based grammars |
 | Export | Diagrams and trees as PNG, tables as CSV or Markdown |
 
 ## Getting started
@@ -136,7 +136,7 @@ F -> ( E ) | id
 ## Project structure
 
 ```
-📁
+📁 
 ├── 📁 assets
 │   └── 📁 screenshots
 ├── 📁 compiler_solver
@@ -154,10 +154,12 @@ F -> ( E ) | id
 │   │   └── 🐍 report.py
 │   ├── 📁 syntax
 │   │   ├── 🐍 ambiguity.py
+│   │   ├── 🐍 analysis.py
 │   │   ├── 🐍 derivation.py
 │   │   ├── 🐍 grammar.py
 │   │   ├── 🐍 ll1.py
 │   │   ├── 🐍 recursive.py
+│   │   ├── 🐍 regular.py
 │   │   └── 🐍 report.py
 │   ├── 📁 tests
 │   │   └── 🐍 test_basics.py
@@ -168,7 +170,6 @@ F -> ( E ) | id
 └── 🐍 run_gui.py
 ```
 > Generated using [Tree Printer](https://github.com/AmirmasoudCS/Tree-Printer.git)
-
 ## Development
 
 ```bash
@@ -179,7 +180,7 @@ To add a solver, put the algorithm in `lexical/` or `syntax/`, return `Table` ob
 
 ## Limitations
 
-- Ambiguity cannot be decided in general. Sentences are tested up to 9 tokens, so a clean result is not a proof.
+- Ambiguity cannot be decided in general. Sentences are tested up to 12 tokens, within a time limit, so a clean result is not a proof.
 - Automatic rewrites cover operator precedence, dangling `else` and `S -> S S`.
 - Error recovery follows panic mode: skip the token on an empty cell, pop on `sync` or a terminal mismatch.
 - Bottom-up parsing is not included.
