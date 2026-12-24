@@ -9,7 +9,9 @@ Lexical analysis · Top-down parsing · Derivations and ambiguity
 ![Python](https://img.shields.io/badge/python-3.8%2B-blue)
 ![GUI](https://img.shields.io/badge/GUI-Tkinter-informational)
 
-<img src="assets/screenshots/overview.png" alt="Main window" width="800">
+<img src="assets/screenshots/overview.png" alt="Main window" width="820">
+
+<p><a href="#features">Features</a> · <a href="#getting-started">Getting started</a> · <a href="#screenshots">Screenshots</a> · <a href="#project-structure">Project structure</a></p>
 
 </div>
 
@@ -39,27 +41,85 @@ Tkinter ships with most Python installs. On Ubuntu: `sudo apt install python3-tk
 
 ### Lexical analysis
 
-| NFA diagram | Minimized DFA |
-|---|---|
-| ![NFA diagram](assets/screenshots/NFA_diagram.png) | ![Minimized DFA](assets/screenshots/Min_DFA_diagram.png) |
+<div align="center">
+  <h4>NFA by Thompson’s construction</h4>
+  <img src="assets/screenshots/NFA_diagram.png" alt="NFA diagram" width="820">
+  <p><sub>The NFA for <code>(a|b)*abb</code>, with ε-transitions labelled on each edge.</sub></p>
+</div>
 
-![DFA simulation](assets/screenshots/dfa-run-abb.png)
+<br>
+
+<div align="center">
+  <h4>Minimized DFA</h4>
+  <img src="assets/screenshots/Min_DFA_diagram.png" alt="Minimized DFA diagram" width="600">
+  <p><sub>The same expression reduced to four states. The double circle marks the accepting state.</sub></p>
+</div>
+
+<br>
+
+<div align="center">
+  <h4>Step-by-step simulation</h4>
+  <img src="assets/screenshots/dfa-run-abb.png" alt="DFA simulation" width="240">
+  <p><sub>The DFA, before minimization, reading <code>abb</code> one symbol at a time.</sub></p>
+</div>
+
+<br>
+
+---
 
 ### Syntax analysis
 
-| FIRST and FOLLOW | Parse table |
-|---|---|
-| ![FIRST and FOLLOW](assets/screenshots/first-follow.png) | ![Parse table](assets/screenshots/parse-table.png) |
+<div align="center">
+  <h4>FIRST and FOLLOW</h4>
+  <img src="assets/screenshots/first-follow.png" alt="FIRST and FOLLOW sets" width="280">
+  <p><sub>Computed after left recursion has been removed.</sub></p>
+</div>
 
-![Parsing trace with error recovery](assets/screenshots/parse-trace.png)
+<br>
 
-![Recursive descent procedures](assets/screenshots/recursive-descent.png)
+<div align="center">
+  <h4>LL(1) parse table</h4>
+  <img src="assets/screenshots/parse-table.png" alt="LL(1) parse table" width="520">
+  <p><sub>Productions and <code>sync</code> entries for the expression grammar.</sub></p>
+</div>
+
+<br>
+
+<div align="center">
+  <h4>Parsing with error recovery</h4>
+  <img src="assets/screenshots/parse-trace.png" alt="Parsing trace" width="360">
+  <p><sub>For <code>id * + id</code>, the parser reports the missing operand, recovers and finishes.</sub></p>
+</div>
+
+<br>
+
+<div align="center">
+  <h4>Recursive descent</h4>
+  <img src="assets/screenshots/recursive-descent.png" alt="Recursive descent procedures" width="260">
+  <p><sub>One generated procedure per nonterminal.</sub></p>
+</div>
+
+<br>
+
+---
 
 ### Derivations and ambiguity
 
-| Parse tree | Ambiguity check |
-|---|---|
-| ![Parse tree](assets/screenshots/Tree_1.png) | ![Ambiguity check](assets/screenshots/ambiguity.png) |
+<div align="center">
+  <h4>Parse tree</h4>
+  <img src="assets/screenshots/Tree_1.png" alt="Parse tree" width="420">
+  <p><sub>One of the parse trees for <code>id * id * id</code>.</sub></p>
+</div>
+
+<br>
+
+<div align="center">
+  <h4>Ambiguity check</h4>
+  <img src="assets/screenshots/ambiguity.png" alt="Ambiguity report" width="520">
+  <p><sub>An example sentence, a suggested rewrite and a recheck of the new grammar.</sub></p>
+</div>
+
+<br>
 
 ## Input format
 
@@ -77,16 +137,42 @@ F -> ( E ) | id
 
 ```
 compiler-solver/
-├── run_gui.py
-├── requirements.txt
+│
+├── run_gui.py                  # application entry point
+├── requirements.txt            # dependencies
+├── README.md
+│
 ├── compiler_solver/
-│   ├── tables.py     shared table type
-│   ├── lexical/      automata construction and simulation
-│   ├── syntax/       grammar transforms, parsers, ambiguity
-│   └── gui/          tabs, diagrams, export
+│   ├── tables.py               # table type shared by all solvers
+│   │
+│   ├── lexical/                # ── Lexical analysis ──
+│   │   ├── regex_dfa.py        # Thompson, subset construction, minimization
+│   │   └── report.py           # result tables and simulations
+│   │
+│   ├── syntax/                 # ── Syntax analysis ──
+│   │   ├── grammar.py          # grammar transforms, FIRST and FOLLOW
+│   │   ├── ll1.py              # parse table and error recovery
+│   │   ├── recursive.py        # recursive descent
+│   │   ├── derivation.py       # parse trees and derivations
+│   │   ├── ambiguity.py        # ambiguity search and rewrites
+│   │   └── report.py           # result tables
+│   │
+│   └── gui/                    # ── User interface ──
+│       ├── app.py              # main window
+│       ├── lexical_tab.py
+│       ├── syntax_tab.py
+│       ├── derivation_tab.py
+│       ├── widgets.py          # shared controls
+│       ├── diagram.py          # automaton drawings
+│       ├── tree.py             # parse tree drawings
+│       └── export.py           # PNG, CSV and Markdown export
+│
 ├── tests/
+│   └── test_basics.py
 ├── examples/
-└── assets/screenshots/
+│   └── expr.txt
+└── assets/
+    └── screenshots/
 ```
 
 ## Development
@@ -102,4 +188,4 @@ To add a solver, put the algorithm in `lexical/` or `syntax/`, return `Table` ob
 - Ambiguity cannot be decided in general. Sentences are tested up to 9 tokens, so a clean result is not a proof.
 - Automatic rewrites cover operator precedence, dangling `else` and `S -> S S`.
 - Error recovery follows panic mode: skip the token on an empty cell, pop on `sync` or a terminal mismatch.
-- Bottom-up parsing is not included (yet).
+- Bottom-up parsing is not included.
