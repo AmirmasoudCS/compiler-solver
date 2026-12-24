@@ -3,7 +3,9 @@ from tkinter import ttk, messagebox
 from ..tables import Table
 from ..syntax.grammar import load, expand
 from ..syntax.derivation import parse_trees, derivation
-from ..syntax.analysis import analyse
+from ..solution import solve
+from .background import run
+from .show import show
 from .widgets import add_table, clear, entry_row
 from .tree import add_tree
 
@@ -57,16 +59,10 @@ class DerivationTab(ttk.Frame):
         else:
             self.results.select(0)
 
+    def problem(self, kind="derivation"):
+        word = self.input.get() if kind == "derivation" else self.prec.get()
+        return {"kind": kind, "title": kind.title(), "text": self.text.get("1.0", "end"),
+                "input": word}
+
     def check(self):
-        if not (found := self.grammar()):
-            return
-        g, start = found
-        clear(self.results)
-        self.winfo_toplevel().config(cursor="watch")
-        self.update()
-        report, word = analyse(g, start, self.prec.get())
-        self.winfo_toplevel().config(cursor="")
-        add_table(self.results, Table("Verdict", ["Analysis"], [[line] for line in report]))
-        if word is not None:
-            self.show(g, start, word)
-            self.results.select(0)
+        run(self, solve, (self.problem("ambiguity"),), lambda items: show(self.results, items))
