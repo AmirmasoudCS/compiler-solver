@@ -7,6 +7,7 @@ from .syntax.report import LL1Solver
 from .syntax.grammar import load, expand
 from .syntax.derivation import parse_trees, derivation
 from .syntax.analysis import analyse
+from .syntax.validate import warnings
 
 KINDS = {"regex": "Regex to DFA", "ll1": "LL(1) parsing",
          "derivation": "Derivations", "ambiguity": "Ambiguity"}
@@ -33,16 +34,18 @@ def solve(problem):
         return s.tables() + ([s.descent_trace(word), s.trace(word)] if word else [])
     g = load(text)
     start = next(iter(g))
+    found = warnings(g)
+    notes = [Table("Warnings", ["Warning"], [[w] for w in found])] if found else []
     if kind == "derivation":
         tokens = word.split()
         compact = expand(text) != text.replace("→", "->")
         if compact and len(tokens) == 1 and tokens[0] != "id":
             tokens = list(tokens[0])
         items = tree_items(g, start, tokens)
-        return items or [Table("Result", ["Result"], [["The grammar does not generate this."]])]
+        return notes + (items or [Table("Result", ["Result"], [["The grammar does not generate this."]])])
     report, example = analyse(g, start, word)  # input = precedence
     items = [Table("Verdict", ["Analysis"], [[line] for line in report])]
-    return items + (tree_items(g, start, example) if example is not None else [])
+    return notes + items + (tree_items(g, start, example) if example is not None else [])
 
 
 def md_table(t):
