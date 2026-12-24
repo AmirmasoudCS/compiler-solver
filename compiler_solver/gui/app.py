@@ -3,11 +3,12 @@ from tkinter import ttk
 from .export import save_tab
 from .show import export
 from .library_tab import LibraryTab
+from .screenshot_tab import ScreenshotTab
 from .syntax_tab import SyntaxTab
 from .lexical_tab import LexicalTab
 from .derivation_tab import DerivationTab
 
-TABS = [LexicalTab, SyntaxTab, DerivationTab, LibraryTab]  # add new solvers here
+TABS = [LexicalTab, SyntaxTab, DerivationTab, LibraryTab, ScreenshotTab]  # add new solvers here
 
 
 def main():
