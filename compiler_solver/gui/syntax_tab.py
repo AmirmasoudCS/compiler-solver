@@ -1,6 +1,7 @@
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk
 from ..syntax.report import LL1Solver
+from .background import run
 from .widgets import add_table, clear, entry_row
 
 SAMPLE = "E -> E + T | T\nT -> T * F | F\nF -> ( E ) | id"
@@ -36,23 +37,25 @@ class SyntaxTab(ttk.Frame):
             self.solver = None  # rebuild on next parse
             self.text.edit_modified(False)
 
-    def build(self):
-        try:
-            solver = LL1Solver(self.text.get("1.0", "end"), self.numbered.get())
-        except Exception as e:
-            messagebox.showerror("Bad grammar", f"Write rules as  A -> x y | z\n\n{e}")
-            return
-        clear(self.results)
-        self.solver, self.traces, self.inputs = solver, [], []
-        for table in solver.tables():
-            add_table(self.results, table)
+    def build(self, then=None):
+        def done(solver):
+            clear(self.results)
+            self.solver, self.traces, self.inputs = solver, [], []
+            for table in solver.tables():
+                add_table(self.results, table)
+            self.results.select(0)
+            if then:
+                then()
+
+        run(self, LL1Solver, (self.text.get("1.0", "end"), self.numbered.get()), done)
 
     def parse(self):
         self.text.update()
-        if not self.solver:
-            self.build()
+        text = self.input.get()
         if self.solver:
-            self.add_traces(self.input.get())
+            self.add_traces(text)
+        else:
+            self.build(lambda: self.add_traces(text))
 
     def add_traces(self, text):
         self.inputs.append(text)
@@ -64,10 +67,15 @@ class SyntaxTab(ttk.Frame):
         if not self.solver:
             return
         inputs = self.inputs
-        self.build()
-        for text in inputs:
-            self.add_traces(text)
-        self.results.select(2)  # the parse table
+
+        def redo():
+            for text in inputs:
+                self.add_traces(text)
+            for name in self.results.tabs():
+                if self.results.tab(name, "text").startswith("Parse table"):
+                    self.results.select(name)
+
+        self.build(redo)
 
     def clear_traces(self):
         for frame in self.traces:
