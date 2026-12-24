@@ -50,21 +50,26 @@ def curve_points(p, q, bend, steps=24):
     return s, mid, e, samples
 
 
-def route(a, b, pos, drawn, marks):
+def cell(p):
+    return int(p[0] // 7), int(p[1] // 7)
+
+
+def route(a, b, pos, used, tips, marks):
     """Try many bends; keep the one that hits the fewest states, arrows and labels."""
     def cost(bend):
         s, mid, e, pts = curve_points(pos[a], pos[b], bend)
         hits = sum(math.dist(x, c) < R + 7 for n, c in pos.items() if n not in (a, b) for x in pts)
-        near = sum(math.dist(x, y) < 7 for x in pts for y in drawn)
+        near = sum(cell(x) in used for x in pts)
         crowd = sum(math.dist(pts[len(pts) // 2], m) < 22 for m in marks)
-        ends = sum(math.dist(x, y) < 11 for x in (s, e) for y in (drawn[::25] + drawn[24::25]))
+        ends = sum(math.dist(x, y) < 11 for x in (s, e) for y in tips)
         return hits * 1000 + near * 6 + crowd * 150 + ends * 60 + abs(bend) * 0.3
 
     bends = [0] + [sign * k for k in range(20, 421, 20) for sign in (1, -1)]
-    return curve_points(pos[a], pos[b], min(bends, key=cost))
+    return min(bends, key=cost)
 
 
-def draw(c, edges, pos, start, accept):
+def draw(c, edges, pos, start, accept, bends):
+    """`bends` remembers each arrow's curve; only missing ones are searched.""" 
     c.delete("all")
     labels = {}  # one arrow per pair of states
     for a, sym, b in edges:
@@ -74,7 +79,7 @@ def draw(c, edges, pos, start, accept):
         item = c.create_text(px, py, text=value, fill="blue")
         c.tag_lower(c.create_rectangle(c.bbox(item), fill="white", outline=""), item)
 
-    drawn, marks, texts = [], [], []
+    used, tips, marks, texts = set(), [], [], []
     # self loops first, then short arrows, so long ones go around them
     order = sorted(labels, key=lambda e: (e[0] != e[1], math.dist(pos[e[0]], pos[e[1]])))
     for a, b in order:
@@ -86,9 +91,12 @@ def draw(c, edges, pos, start, accept):
             texts.append((px, py - R - 34, label))
             marks.append((px, py - R - 34))
             continue
-        s, mid, e, pts = route(a, b, pos, drawn, marks)
+        if (a, b) not in bends:
+            bends[a, b] = route(a, b, pos, used, tips, marks)
+        s, mid, e, pts = curve_points(pos[a], pos[b], bends[a, b])
         c.create_line(*s, *mid, *e, smooth=True, arrow="last")
-        drawn += pts
+        used.update(map(cell, pts))
+        tips += [s, e]
         marks.append(pts[len(pts) // 2])
         texts.append((*pts[len(pts) // 2], label))
 
@@ -117,10 +125,16 @@ def add_diagram(notebook, title, edges, start, accept):
     frame.columnconfigure(0, weight=1)
 
     pos, _ = layout(edges, start)
-    held = [None]  # the state being dragged
+    bends = {}
+    held, pending = [None], [False]  # dragged state, redraw already queued
+
+    def redraw():
+        pending[0] = False
+        draw(c, edges, pos, start, accept, bends)
 
     def refresh():
-        draw(c, edges, pos, start, accept)
+        bends.clear()  # search for good curves again
+        redraw()
         x0, y0, x1, y1 = c.bbox("all")
         c.configure(scrollregion=(x0 - 30, y0 - 30, x1 + 30, y1 + 30))
 
@@ -132,9 +146,11 @@ def add_diagram(notebook, title, edges, start, accept):
     def drag(ev):
         if held[0] is None:
             c.scan_dragto(ev.x, ev.y, gain=1)
-        else:
-            pos[held[0]] = (c.canvasx(ev.x), c.canvasy(ev.y))
-            draw(c, edges, pos, start, accept)
+            return
+        pos[held[0]] = (c.canvasx(ev.x), c.canvasy(ev.y))
+        if not pending[0]:  # several mouse events, one redraw
+            pending[0] = True
+            c.after_idle(redraw)
 
     c.bind("<ButtonPress-1>", press)
     c.bind("<B1-Motion>", drag)
