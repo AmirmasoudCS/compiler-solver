@@ -38,6 +38,12 @@ class Basics(unittest.TestCase):
         # LL(2) but not strong LL(2)
         self.assertIn("Minimum k = 2", last("S -> a A a a | b A b a\nA -> b | ε"))
 
+    def test_classes_and_steps(self):
+        s = RegexSolver("letter=[a-z]; digit=[0-9]; id={letter}({letter}|{digit})*")
+        self.assertTrue(s.accepts("x25"))
+        self.assertFalse(s.accepts("2x"))
+        self.assertTrue(s.steps()[1].rows)
+
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
         self.assertTrue(s.accepts("aabb"))
