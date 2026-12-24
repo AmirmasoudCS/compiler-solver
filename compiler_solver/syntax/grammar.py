@@ -1,5 +1,6 @@
 """Grammar reading, left recursion removal, left factoring, FIRST and FOLLOW."""
 import re
+from .validate import check_lines
 
 EPS, END = "ε", "$"
 
@@ -23,6 +24,7 @@ def expand(text):
 def load(text):
     """Lines like  E -> E + T | T  (symbols separated by spaces)."""
     g = {}
+    check_lines(text)
     text = expand(text)
     for line in text.replace("→", "->").splitlines():
         if not line.strip() or line.startswith("#"):
