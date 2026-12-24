@@ -41,9 +41,9 @@ Tkinter ships with most Python installs. On Ubuntu: `sudo apt install python3-tk
 
 | NFA diagram | Minimized DFA |
 |---|---|
-| ![NFA diagram](assets/screenshots/nfa-diagram.png) | ![Minimized DFA](assets/screenshots/min-dfa-diagram.png) |
+| ![NFA diagram](assets/screenshots/NFA_diagram.png) | ![Minimized DFA](assets/screenshots/Min_DFA_diagram.png) |
 
-![DFA simulation](assets/screenshots/dfa-run.png)
+![DFA simulation](assets/screenshots/dfa-run-abb.png)
 
 ### Syntax analysis
 
@@ -59,7 +59,7 @@ Tkinter ships with most Python installs. On Ubuntu: `sudo apt install python3-tk
 
 | Parse tree | Ambiguity check |
 |---|---|
-| ![Parse tree](assets/screenshots/parse-tree.png) | ![Ambiguity check](assets/screenshots/ambiguity.png) |
+| ![Parse tree](assets/screenshots/Tree_1.png) | ![Ambiguity check](assets/screenshots/ambiguity.png) |
 
 ## Input format
 
