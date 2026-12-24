@@ -42,7 +42,7 @@ def to_hex(widget, color):
 
 
 def save_png(canvas, path):
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageChops, ImageDraw
     x0, y0, x1, y1 = canvas.bbox("all")
     pad = 20
     img = Image.new("RGB", ((x1 - x0 + 2 * pad) * SCALE, (y1 - y0 + 2 * pad) * SCALE), "white")
@@ -71,6 +71,12 @@ def save_png(canvas, path):
                 draw.polygon([(bx, by)] + [
                     (bx - 10 * SCALE * math.cos(angle + d), by - 10 * SCALE * math.sin(angle + d))
                     for d in (0.4, -0.4)], fill="black")
+    # trim the blank margin left by curve control points
+    box = ImageChops.invert(img).getbbox()
+    if box:
+        m = pad * SCALE
+        img = img.crop((max(box[0] - m, 0), max(box[1] - m, 0),
+                        min(box[2] + m, img.width), min(box[3] + m, img.height)))
     img.save(path)
 
 
