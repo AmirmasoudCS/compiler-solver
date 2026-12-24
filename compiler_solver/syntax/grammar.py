@@ -1,10 +1,29 @@
 """Grammar reading, left recursion removal, left factoring, FIRST and FOLLOW."""
+import re
+
 EPS, END = "ε", "$"
+
+
+def expand(text):
+    """Add spaces to compact rules like S -> aSbS. `id` stays one token."""
+    text = text.replace("→", "->")
+    rules = [l.split("->", 1) for l in text.splitlines()
+             if "->" in l and not l.startswith("#")]
+    heads = {h.strip() for h, _ in rules}
+    words = [w for _, body in rules for w in body.replace("|", " ").split()]
+    compact = all(re.fullmatch(r"[A-Z]'*", h) for h in heads) and any(
+        len(w.rstrip("'")) > 1 and any(c in heads for c in w) for w in words)
+    if not compact:
+        return text
+    split = lambda alt: " ".join(re.findall(r"eps|id|[A-Z]'*|\S", alt))
+    return "\n".join(f"{h.strip()} -> " + " | ".join(map(split, b.split("|")))
+                     for h, b in rules)
 
 
 def load(text):
     """Lines like  E -> E + T | T  (symbols separated by spaces)."""
     g = {}
+    text = expand(text)
     for line in text.replace("→", "->").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
