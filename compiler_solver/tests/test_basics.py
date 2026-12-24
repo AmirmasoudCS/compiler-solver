@@ -1,4 +1,5 @@
 import unittest
+from compiler_solver.ocr import tidy
 from compiler_solver.library import BUILT_IN
 from compiler_solver.solution import solve, to_markdown
 from compiler_solver.syntax.llk import check
@@ -58,6 +59,10 @@ class Basics(unittest.TestCase):
         self.assertIn("'B'", LL1Solver("S -> a B").warnings[0])
         with self.assertRaisesRegex(ValueError, "not defined"):
             RegexSolver("{x}+")
+
+    def test_ocr_cleanup(self):
+        self.assertEqual(tidy("1. E —> E + T\n| T\nF → ( E ) I id"),
+                         "E -> E + T | T\nF -> ( E ) | id")
 
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
