@@ -1,5 +1,6 @@
-from tkinter import ttk, messagebox
+from tkinter import ttk
 from ..lexical.report import RegexSolver
+from .background import run
 from .diagram import add_diagram
 from .widgets import add_table, clear, entry_row
 
@@ -21,28 +22,27 @@ class LexicalTab(ttk.Frame):
         return {"kind": "regex", "title": "Regex to DFA", "text": self.regex.get(),
                 "input": self.word.get()}
 
-    def solve(self):
-        try:
-            return RegexSolver(self.regex.get())
-        except Exception as e:
-            messagebox.showerror("Bad regex", str(e) or "Check the expression.")
-
-    def build(self):
-        solver = self.solve()
-        if solver:
+    def build(self, then=None):
+        def done(solver):
             clear(self.results)
             for table in solver.tables() + solver.steps():
                 add_table(self.results, table)
+            first = len(self.results.tabs())
             for graph in solver.graphs():
                 add_diagram(self.results, *graph)
-            self.results.select(3)  # open on the NFA diagram
-        return solver
+            self.results.select(first)  # the NFA diagram
+            if then:
+                then(solver)
+
+        run(self, RegexSolver, (self.regex.get(),), done)
 
     def test(self):
-        solver = self.build()
-        if solver:
-            word = self.word.get()
+        word, regex = self.word.get(), self.regex.get()
+
+        def done(solver):
             verdict = "ACCEPTED" if solver.accepts(word) else "REJECTED"
-            self.verdict.config(text=f"'{word}' is {verdict} by {self.regex.get()}")
+            self.verdict.config(text=f"'{word}' is {verdict} by {regex}")
             for table in solver.simulations(word):
                 add_table(self.results, table)
+
+        self.build(done)
