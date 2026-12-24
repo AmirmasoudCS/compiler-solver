@@ -3,6 +3,7 @@ from ..tables import Table
 from .grammar import END, load, remove_left_recursion, left_factor, first_follow
 from . import llk, recursive
 from .explain import explain
+from .validate import warnings
 from .ll1 import build_table, parse, show_prod
 
 
@@ -12,6 +13,7 @@ class LL1Solver:
         if not original:
             raise ValueError("The grammar is empty.")
         self.start = next(iter(original))
+        self.warnings = warnings(original)
         no_rec = remove_left_recursion(original)
         g = left_factor(no_rec)
         heads = list(original)  # keep E' right after E, as textbooks number them
@@ -47,7 +49,8 @@ class LL1Solver:
             return "sync" if t in self.follow[a] else ""
 
         note = "" if self.is_ll1 else " (NOT LL(1): conflicts)"
-        return [Table("Grammar", ["Step", "No.", "Production"], rules),
+        notes = [Table("Warnings", ["Warning"], [[w] for w in self.warnings])]
+        return (notes if self.warnings else []) + [Table("Grammar", ["Step", "No.", "Production"], rules),
                 Table("FIRST / FOLLOW", ["Symbol", "FIRST", "FOLLOW"], ff),
                 Table("Parse table" + note, ["M"] + terms,
                       [[a] + [cell(a, t) for t in terms] for a in g]),
