@@ -27,6 +27,10 @@ class SyntaxTab(ttk.Frame):
         self.results = ttk.Notebook(self)
         self.results.pack(fill="both", expand=True)
 
+    def problem(self):
+        return {"kind": "ll1", "title": "LL(1) parsing", "text": self.text.get("1.0", "end"),
+                "input": self.input.get()}
+
     def changed(self, event):
         if self.text.edit_modified():
             self.solver = None  # rebuild on next parse
