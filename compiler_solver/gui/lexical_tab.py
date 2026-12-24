@@ -27,7 +27,7 @@ class LexicalTab(ttk.Frame):
         solver = self.solve()
         if solver:
             clear(self.results)
-            for table in solver.tables():
+            for table in solver.tables() + solver.steps():
                 add_table(self.results, table)
             for graph in solver.graphs():
                 add_diagram(self.results, *graph)
