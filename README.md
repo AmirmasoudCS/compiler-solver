@@ -19,7 +19,7 @@ Lexical analysis · Top-down parsing · Derivations and ambiguity
 
 | Area | What you get |
 |---|---|
-| Lexical analysis | Regex → NFA → DFA → minimized DFA, with tables, diagrams and step-by-step runs |
+| Lexical analysis | Regex → NFA → DFA → minimized DFA, with tables, diagrams, worked construction steps and step-by-step runs |
 | LL(1) parsing | Left recursion removal, left factoring, FIRST/FOLLOW, parse table, `sync` error recovery, LL(k) test |
 | Recursive descent | Generated procedures, `match()` and a function call trace |
 | Derivations | Leftmost and rightmost derivations with parse trees |
@@ -131,7 +131,7 @@ T -> T * F | F
 F -> ( E ) | id
 ```
 
-**Regex:** `|  *  +  ?  ( )`, with `\` to escape. Character classes such as `[a-z]` are not supported.
+**Regex:** `|  *  +  ?  ( )`, with `\` to escape. Classes such as `[a-z0-9]` work. Name parts with `;` and `{name}`: `digit=[0-9]; num={digit}+`.
 
 ## Project structure
 
@@ -154,6 +154,7 @@ compiler-solver/
 │   │   ├── ll1.py              # parse table and error recovery
 │   │   ├── recursive.py        # recursive descent
 │   │   ├── llk.py              # LL(k) test
+│   │   ├── explain.py          # FIRST and FOLLOW reasoning
 │   │   ├── derivation.py       # parse trees and derivations
 │   │   ├── ambiguity.py        # ambiguity search and rewrites
 │   │   ├── analysis.py         # step-by-step ambiguity report
