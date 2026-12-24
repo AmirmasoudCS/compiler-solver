@@ -9,7 +9,8 @@ def worker(func, args, out):
     try:
         out.put((True, func(*args)))
     except Exception as e:
-        out.put((False, f"{type(e).__name__}: {e}"))
+        plain = isinstance(e, (ValueError, AssertionError)) and str(e)
+        out.put((False, str(e) if plain else f"Check the input. ({type(e).__name__}: {e})"))
 
 
 def run(widget, func, args, done):
