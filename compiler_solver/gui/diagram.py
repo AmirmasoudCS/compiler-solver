@@ -30,6 +30,7 @@ def toward(p, q, dist):
 def add_diagram(notebook, title, edges, start, accept):
     frame = ttk.Frame(notebook)
     c = tk.Canvas(frame, bg="white")
+    frame.canvas = c  # for saving
     y = ttk.Scrollbar(frame, command=c.yview)
     x = ttk.Scrollbar(frame, orient="horizontal", command=c.xview)
     c.configure(yscrollcommand=y.set, xscrollcommand=x.set)
