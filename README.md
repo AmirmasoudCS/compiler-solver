@@ -20,7 +20,7 @@ Lexical analysis · Top-down parsing · Derivations and ambiguity
 | Area | What you get |
 |---|---|
 | Lexical analysis | Regex → NFA → DFA → minimized DFA, with tables, diagrams and step-by-step runs |
-| LL(1) parsing | Left recursion removal, left factoring, FIRST/FOLLOW, parse table, `sync` error recovery |
+| LL(1) parsing | Left recursion removal, left factoring, FIRST/FOLLOW, parse table, `sync` error recovery, LL(k) test |
 | Recursive descent | Generated procedures, `match()` and a function call trace |
 | Derivations | Leftmost and rightmost derivations with parse trees |
 | Ambiguity | Cycle, left recursion and left factoring checks, pattern rewrites and regex-based grammars |
@@ -136,40 +136,49 @@ F -> ( E ) | id
 ## Project structure
 
 ```
-📁 
-├── 📁 assets
-│   └── 📁 screenshots
-├── 📁 compiler_solver
-│   ├── 📁 gui
-│   │   ├── 🐍 app.py
-│   │   ├── 🐍 derivation_tab.py
-│   │   ├── 🐍 diagram.py
-│   │   ├── 🐍 export.py
-│   │   ├── 🐍 lexical_tab.py
-│   │   ├── 🐍 syntax_tab.py
-│   │   ├── 🐍 tree.py
-│   │   └── 🐍 widgets.py
-│   ├── 📁 lexical
-│   │   ├── 🐍 regex_dfa.py
-│   │   └── 🐍 report.py
-│   ├── 📁 syntax
-│   │   ├── 🐍 ambiguity.py
-│   │   ├── 🐍 analysis.py
-│   │   ├── 🐍 derivation.py
-│   │   ├── 🐍 grammar.py
-│   │   ├── 🐍 ll1.py
-│   │   ├── 🐍 recursive.py
-│   │   ├── 🐍 regular.py
-│   │   └── 🐍 report.py
-│   ├── 📁 tests
-│   │   └── 🐍 test_basics.py
-│   └── 🐍 tables.py
-├── ⚖️ LICENSE
-├── 📘 README.md
-├── 📝 requirements.txt
-└── 🐍 run_gui.py
+compiler-solver/
+│
+├── run_gui.py                  # application entry point
+├── requirements.txt            # dependencies
+├── README.md
+│
+├── compiler_solver/
+│   ├── tables.py               # table type shared by all solvers
+│   │
+│   ├── lexical/                # ── Lexical analysis ──
+│   │   ├── regex_dfa.py        # Thompson, subset construction, minimization
+│   │   └── report.py           # result tables and simulations
+│   │
+│   ├── syntax/                 # ── Syntax analysis ──
+│   │   ├── grammar.py          # grammar transforms, FIRST and FOLLOW
+│   │   ├── ll1.py              # parse table and error recovery
+│   │   ├── recursive.py        # recursive descent
+│   │   ├── llk.py              # LL(k) test
+│   │   ├── derivation.py       # parse trees and derivations
+│   │   ├── ambiguity.py        # ambiguity search and rewrites
+│   │   ├── analysis.py         # step-by-step ambiguity report
+│   │   ├── regular.py          # regex guess and DFA-based grammar
+│   │   └── report.py           # result tables
+│   │
+│   ├── gui/                    # ── User interface ──
+│   │   ├── app.py              # main window
+│   │   ├── lexical_tab.py
+│   │   ├── syntax_tab.py
+│   │   ├── derivation_tab.py
+│   │   ├── widgets.py          # shared controls
+│   │   ├── diagram.py          # automaton drawings
+│   │   ├── tree.py             # parse tree drawings
+│   │   └── export.py           # PNG, CSV and Markdown export
+│   │
+│   └── tests/
+│       └── test_basics.py
+│
+├── assets/
+│   └── screenshots/
+└── LICENSE
 ```
 > Generated using [Tree Printer](https://github.com/AmirmasoudCS/Tree-Printer.git)
+
 ## Development
 
 ```bash
