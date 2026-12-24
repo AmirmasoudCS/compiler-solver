@@ -136,49 +136,43 @@ F -> ( E ) | id
 ## Project structure
 
 ```
-compiler-solver/
-│
-├── run_gui.py                  # application entry point
-├── requirements.txt            # dependencies
-├── README.md
-│
-├── compiler_solver/
-│   ├── tables.py               # table type shared by all solvers
-│   │
-│   ├── lexical/                # ── Lexical analysis ──
-│   │   ├── regex_dfa.py        # Thompson, subset construction, minimization
-│   │   └── report.py           # result tables and simulations
-│   │
-│   ├── syntax/                 # ── Syntax analysis ──
-│   │   ├── grammar.py          # grammar transforms, FIRST and FOLLOW
-│   │   ├── ll1.py              # parse table and error recovery
-│   │   ├── recursive.py        # recursive descent
-│   │   ├── derivation.py       # parse trees and derivations
-│   │   ├── ambiguity.py        # ambiguity search and rewrites
-│   │   └── report.py           # result tables
-│   │
-│   └── gui/                    # ── User interface ──
-│       ├── app.py              # main window
-│       ├── lexical_tab.py
-│       ├── syntax_tab.py
-│       ├── derivation_tab.py
-│       ├── widgets.py          # shared controls
-│       ├── diagram.py          # automaton drawings
-│       ├── tree.py             # parse tree drawings
-│       └── export.py           # PNG, CSV and Markdown export
-│
-├── tests/
-│   └── test_basics.py
-├── examples/
-│   └── expr.txt
-└── assets/
-    └── screenshots/
+📁
+├── 📁 assets
+│   └── 📁 screenshots
+├── 📁 compiler_solver
+│   ├── 📁 gui
+│   │   ├── 🐍 app.py
+│   │   ├── 🐍 derivation_tab.py
+│   │   ├── 🐍 diagram.py
+│   │   ├── 🐍 export.py
+│   │   ├── 🐍 lexical_tab.py
+│   │   ├── 🐍 syntax_tab.py
+│   │   ├── 🐍 tree.py
+│   │   └── 🐍 widgets.py
+│   ├── 📁 lexical
+│   │   ├── 🐍 regex_dfa.py
+│   │   └── 🐍 report.py
+│   ├── 📁 syntax
+│   │   ├── 🐍 ambiguity.py
+│   │   ├── 🐍 derivation.py
+│   │   ├── 🐍 grammar.py
+│   │   ├── 🐍 ll1.py
+│   │   ├── 🐍 recursive.py
+│   │   └── 🐍 report.py
+│   ├── 📁 tests
+│   │   └── 🐍 test_basics.py
+│   └── 🐍 tables.py
+├── ⚖️ LICENSE
+├── 📘 README.md
+├── 📝 requirements.txt
+└── 🐍 run_gui.py
 ```
+> Generated using [Tree Printer](https://github.com/AmirmasoudCS/Tree-Printer.git)
 
 ## Development
 
 ```bash
-python -m unittest discover -s tests
+python -m unittest discover -s compiler_solver/tests
 ```
 
 To add a solver, put the algorithm in `lexical/` or `syntax/`, return `Table` objects from it, then add a tab class to `TABS` in `gui/app.py`.
@@ -189,3 +183,7 @@ To add a solver, put the algorithm in `lexical/` or `syntax/`, return `Table` ob
 - Automatic rewrites cover operator precedence, dangling `else` and `S -> S S`.
 - Error recovery follows panic mode: skip the token on an empty cell, pop on `sync` or a terminal mismatch.
 - Bottom-up parsing is not included.
+
+## License
+
+See [LICENSE](LICENSE).
