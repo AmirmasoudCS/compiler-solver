@@ -51,6 +51,31 @@ class RegexSolver:
             out.append(Table(f"{name} run: {word}", ["State", "Remaining", "Next"], rows))
         return out
 
+    def steps(self):
+        """Subset construction and minimization, written out."""
+        show = lambda s: "{" + ", ".join(map(str, sorted(s))) + "}"
+        rows = [["start", "", "", show(self.sets[0]), "0"]]
+        for i, s in enumerate(self.sets):
+            for c in self.alphabet:
+                moved = {b for a, x, b in self.edges if a in s and x == c}
+                rows.append([i, c, show(moved), show(closure(self.edges, moved)),
+                             self.dfa[i].get(c, "-")])
+        split = [int(i in self.accept) for i in range(len(self.dfa))]
+        rounds, number = [], 0
+        while True:
+            groups = {}
+            for i, x in enumerate(split):
+                groups.setdefault(x, []).append(i)
+            rounds.append([number, "  ".join(show(m) for m in groups.values())])
+            keys = [(split[i], tuple(split[r[c]] if c in r else -1 for c in self.alphabet))
+                    for i, r in enumerate(self.dfa)]
+            ids = list(dict.fromkeys(keys))
+            if len(ids) == len(groups):
+                break
+            split, number = [ids.index(k) for k in keys], number + 1
+        return [Table("Subset steps", ["DFA state", "Symbol", "move", "ε-closure", "New state"], rows),
+                Table("Minimization steps", ["Round", "Groups"], rounds)]
+
     def graphs(self):
         """(title, edges, start, accepting states) for each automaton."""
         edges = lambda rows: [(i, c, t) for i, r in enumerate(rows) for c, t in r.items()]
