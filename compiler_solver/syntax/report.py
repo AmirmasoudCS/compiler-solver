@@ -1,7 +1,7 @@
 """Turns a grammar (and inputs) into tables."""
 from ..tables import Table
 from .grammar import END, load, remove_left_recursion, left_factor, first_follow
-from . import recursive
+from . import llk, recursive
 from .ll1 import build_table, parse, show_prod
 
 
@@ -51,7 +51,11 @@ class LL1Solver:
                 Table("Parse table" + note, ["M"] + terms,
                       [[a] + [cell(a, t) for t in terms] for a in g]),
                 Table("Recursive descent" + note, ["Procedures"],
-                      [[line] for line in recursive.procedures(g, self.table)])]
+                      [[line] for line in recursive.procedures(g, self.table)]),
+                Table("LL(k) check", ["Grammar", "Result"], [
+                    [name, line]
+                    for name, step in (("As typed", self.steps[0][1]), ("Transformed", g))
+                    for line in llk.check(step, self.start)])]
 
     def descent_trace(self, text):
         rows = recursive.trace(self.grammar, self.start, self.table, text.split())
