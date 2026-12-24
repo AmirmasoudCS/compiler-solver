@@ -1,4 +1,6 @@
 """Regex -> NFA (Thompson) -> DFA (subset construction) -> minimal DFA."""
+import re
+
 EPS = "ε"
 
 
@@ -16,7 +18,13 @@ def expand_definitions(text):
         name, value = d.split("=", 1)
         names[name.strip()] = fill(value.strip())
     head, eq, tail = regex.partition("=")
-    return fill(tail.strip() if eq and head.strip().isidentifier() else regex)
+    result = fill(tail.strip() if eq and head.strip().isidentifier() else regex)
+    unknown = re.search(r"\{[A-Za-z_]\w*\}", result)
+    if unknown:
+        raise ValueError(f"{unknown.group()} is used but not defined before this point.")
+    if not result:
+        raise ValueError("Type a regular expression.")
+    return result
 
 
 def thompson(regex):
@@ -34,6 +42,8 @@ def thompson(regex):
 
     def take():
         nonlocal pos
+        if pos >= len(regex):
+            raise ValueError("The expression ends too early.")
         pos += 1
         return regex[pos - 1]
 
