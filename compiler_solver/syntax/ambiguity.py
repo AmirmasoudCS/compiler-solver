@@ -1,11 +1,13 @@
 """Ambiguity search and the textbook rewrites. No algorithm can decide
 ambiguity in general, so we only test sentences up to a length limit."""
+import time
 from .derivation import parse_trees
 
-MAX_LEN, CAP = 9, 4000
+MAX_LEN, CAP, SECONDS = 12, 5000, 3
 
 
-def sentences(g, start, max_len=MAX_LEN):
+def sentences(g, start, max_len=9):
+    """All sentences up to max_len tokens, or None if there are too many."""
     found = {a: set() for a in g}
     changed = True
     while changed:
@@ -17,25 +19,74 @@ def sentences(g, start, max_len=MAX_LEN):
                     options = found[s] if s in g else {(s,)}
                     partial = {x + y for x in partial for y in options
                                if len(x) + len(y) <= max_len}
-                    partial = set(sorted(partial, key=lambda t: (len(t), t))[:CAP])
-                new = partial - found[a]
-                if new and len(found[a]) < CAP:
-                    found[a] |= new
+                    if len(partial) > CAP:
+                        return None
+                if partial - found[a]:
+                    found[a] |= partial
                     changed = True
+                    if len(found[a]) > CAP:
+                        return None
     return sorted(found[start], key=lambda t: (len(t), t))
 
 
+def find_cycle(g, start):
+    """A nonterminal with A =>+ A gives endlessly many trees."""
+    nullable, productive = set(), set()
+    for _ in g:
+        for a, ps in g.items():
+            if any(all(s in nullable for s in p) for p in ps):
+                nullable.add(a)
+            if any(all(s in productive or s not in g for s in p) for p in ps):
+                productive.add(a)
+    step = {a: {s for p in ps if all(x in productive or x not in g for x in p)
+                for i, s in enumerate(p)
+                if s in g and all(x in nullable for x in p[:i] + p[i + 1:])}
+            for a, ps in g.items()}
+    reach, todo = {start}, [start]
+    while todo:
+        for p in g[todo.pop()]:
+            for s in p:
+                if s in g and s not in reach:
+                    reach.add(s)
+                    todo.append(s)
+    for a in g:
+        seen, todo = set(), list(step[a])
+        while todo:
+            b = todo.pop()
+            if b == a and a in reach and a in productive:
+                return a
+            if b not in seen:
+                seen.add(b)
+                todo += step[b]
+
+
+def search(g, start):
+    """(shortest sentence with two trees or None, length fully tested)."""
+    began, done = time.time(), 0
+    for n in range(1, MAX_LEN + 1):
+        words = sentences(g, start, n)
+        if words is None:
+            break
+        for w in words:
+            if len(w) == n or n == 1:
+                if len(parse_trees(g, start, w)) > 1:
+                    return list(w), n
+                if time.time() - began > SECONDS:
+                    return None, done
+        done = n
+        if time.time() - began > SECONDS:
+            break
+    return None, done
+
+
 def find_ambiguous(g, start):
-    """Shortest sentence with two parse trees, or None."""
-    for a, ps in g.items():  # duplicates and A -> A give extra trees
-        if [a] in ps or len({tuple(p) for p in ps}) < len(ps):
-            clean = dedupe(g)
-            words = sentences(clean, start)
-            return list(words[0]) if words else []
-    for words in sentences(g, start):
-        if len(parse_trees(g, start, words)) > 1:
-            return list(words)
-    return None
+    """Sentence showing ambiguity, or None."""
+    clean = dedupe(g)
+    repeated = any([a] in ps or len(set(map(tuple, ps))) < len(ps) for a, ps in g.items())
+    if repeated or find_cycle(clean, start):
+        words = sentences(clean, start, 3) or sentences(clean, start, 6)
+        return list(words[0]) if words else []
+    return search(g, start)[0]
 
 
 def dedupe(g):
