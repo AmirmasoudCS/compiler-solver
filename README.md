@@ -38,6 +38,10 @@ python run_gui.py
 
 Tkinter ships with most Python installs. On Ubuntu: `sudo apt install python3-tk`.
 
+## Reading questions from screenshots
+
+Install [Tesseract](https://github.com/tesseract-ocr/tesseract) (Windows installer: [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki); Ubuntu: `sudo apt install tesseract-ocr`), then `pip install -r requirements.txt`. In the **From screenshot** tab, paste or open an image, correct the text and solve.
+
 ## Screenshots
 
 ### Lexical analysis
@@ -147,6 +151,7 @@ compiler-solver/
 │   ├── tables.py               # table type shared by all solvers
 │   ├── solution.py             # full solutions and Markdown export
 │   ├── library.py              # built-in and saved problems
+│   ├── ocr.py                  # reads questions from images
 │   │
 │   ├── lexical/                # ── Lexical analysis ──
 │   │   ├── regex_dfa.py        # Thompson, subset construction, minimization
@@ -175,6 +180,7 @@ compiler-solver/
 │   │   ├── tree.py             # parse tree drawings
 │   │   ├── export.py           # PNG, CSV and Markdown export
 │   │   ├── library_tab.py
+│   │   ├── screenshot_tab.py
 │   │   ├── show.py             # displays and exports solutions
 │   │   └── background.py       # cancellable solving
 │   │
