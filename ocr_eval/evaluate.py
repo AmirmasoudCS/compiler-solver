@@ -78,7 +78,7 @@ def table(rows, key):
 
 
 def report(rows, wrong):
-    import pytesseract
+    pytesseract = ocr.find_tesseract()  # worker processes do not share this setting
     total = lambda k: mean(r[k] for r in rows)
     by = lambda key: {v: mean(r["usable"] for r in rows if r[key] == v) for v in {r[key] for r in rows}}
     cats = by("category")
