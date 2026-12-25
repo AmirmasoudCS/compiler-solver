@@ -76,7 +76,27 @@ def add_arrow(text, erased):
     if "->" in text or "→" in text:
         return text
     junk = "" if erased else r"(?:[-–—=>»›]{1,2} ?)?"
-    return re.sub(r"^([A-Z]['’′]*) ?" + junk, r"\1 -> ", text).replace("\\*", "*")
+    # the head is one capital (E') or a whole word (expr, Stmt)
+    head = r"^([A-Z]['’′]*(?![a-z_])|[A-Za-z_]+['’′]*) ?"
+    return re.sub(head + junk, r"\1 -> ", text).replace("\\*", "*")
+
+
+def fix_words(rules):
+    """For word grammars (expr, term): space out brackets and repair a misread head."""
+    split = [r.split("->", 1) for r in rules]
+    if not all(len(p) == 2 and len(p[0].strip().rstrip("'")) > 1 for p in split):
+        return rules
+    heads = [h.strip() for h, _ in split]
+    bodies = [" ".join(re.sub(r"([()|])", r" \1 ", b).split()) for _, b in split]
+    used = [w for b in bodies for w in b.split()]
+    for i, head in enumerate(heads):
+        if head in used:
+            continue
+        close = [w for w in used if w not in heads and len(w) == len(head)
+                 and sum(x != y for x, y in zip(w, head)) == 1]
+        if close:
+            heads[i] = max(close, key=close.count)  # ferm -> term
+    return [f"{h} -> {b}" for h, b in zip(heads, bodies)]
 
 
 def tidy(text):
@@ -102,4 +122,4 @@ def tidy(text):
     # a lone capital I between symbols is almost always a misread |
     if not any(r.startswith("I ") for r in rules):  # I is not a nonterminal here
         rules = [re.sub(r"(?<=[A-Za-z')*+ ])I(?=[A-Z( ])", "|", r) for r in rules]
-    return "\n".join(rules)
+    return "\n".join(fix_words(rules))
