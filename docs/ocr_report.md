@@ -6,10 +6,10 @@
 
 | Metric | Plain Tesseract | With this app's processing |
 |---|---|---|
-| Character accuracy | 79.5% | 87.1% |
-| Ready to solve without edits | 7% | 22% |
+| Character accuracy | 79.5% | 90.8% |
+| Ready to solve without edits | 7% | 29% |
 
-Average time per image: 0.58 s. Best category: **statements** (80% ready). Weakest: **left_recursion** (0% ready).
+Average time per image: 0.88 s. Best category: **statements** (80% ready). Weakest: **nested** (0% ready).
 
 ![Summary](charts/summary.png)
 
@@ -19,14 +19,14 @@ Average time per image: 0.58 s. Best category: **statements** (80% ready). Weake
 
 | Category | Cases | Character accuracy | Ready to solve |
 |---|---|---|---|
-| ambiguous | 10 | 85.6% | 10% |
-| dangling_else | 10 | 86.7% | 10% |
-| expression | 10 | 95.6% | 20% |
-| left_factoring | 10 | 82.8% | 0% |
-| left_recursion | 10 | 72.2% | 0% |
-| ll1_epsilon | 10 | 85.2% | 10% |
-| nested | 10 | 78.8% | 0% |
-| regex | 10 | 88.2% | 30% |
+| ambiguous | 10 | 87.5% | 10% |
+| dangling_else | 10 | 90.5% | 10% |
+| expression | 10 | 94.8% | 10% |
+| left_factoring | 10 | 87.2% | 10% |
+| left_recursion | 10 | 83.9% | 20% |
+| ll1_epsilon | 10 | 89.6% | 20% |
+| nested | 10 | 85.9% | 0% |
+| regex | 10 | 92.9% | 70% |
 | statements | 10 | 97.9% | 80% |
 | words | 10 | 98.2% | 60% |
 
@@ -36,30 +36,30 @@ Average time per image: 0.58 s. Best category: **statements** (80% ready). Weake
 
 | Font | Cases | Character accuracy | Ready to solve |
 |---|---|---|---|
-| mono | 17 | 84.5% | 18% |
-| sans | 30 | 90.1% | 23% |
-| serif | 20 | 85.0% | 25% |
+| mono | 17 | 89.0% | 18% |
+| sans | 30 | 96.0% | 43% |
+| serif | 20 | 90.9% | 30% |
 | times | 14 | 86.9% | 21% |
 | times-bold | 19 | 87.2% | 21% |
 
 | Arrow | Cases | Character accuracy | Ready to solve |
 |---|---|---|---|
-| -> | 50 | 88.3% | 30% |
-| → | 50 | 86.0% | 14% |
+| -> | 50 | 91.3% | 34% |
+| → | 50 | 90.4% | 24% |
 
 | Size | Cases | Character accuracy | Ready to solve |
 |---|---|---|---|
-| 15 | 29 | 84.4% | 14% |
-| 18 | 24 | 87.6% | 12% |
-| 22 | 28 | 87.1% | 32% |
-| 28 | 19 | 90.8% | 32% |
+| 15 | 29 | 88.5% | 21% |
+| 18 | 24 | 92.2% | 25% |
+| 22 | 28 | 91.0% | 32% |
+| 28 | 19 | 92.4% | 42% |
 
 | Effect | Cases | Character accuracy | Ready to solve |
 |---|---|---|---|
-| blur | 18 | 85.3% | 6% |
-| clean | 40 | 88.6% | 15% |
-| gray | 25 | 92.9% | 48% |
-| jpeg | 17 | 77.0% | 18% |
+| blur | 18 | 90.7% | 17% |
+| clean | 40 | 91.8% | 25% |
+| gray | 25 | 93.8% | 48% |
+| jpeg | 17 | 84.4% | 24% |
 
 ## Spread of results
 
@@ -71,64 +71,58 @@ Average time per image: 0.58 s. Best category: **statements** (80% ready). Weake
 
 | Expected | Read | Count |
 |---|---|---|
-| `|` | `l` | 28 |
-| `|ε` | `le` | 26 |
-| `∅` | `x` | 10 |
-| `|` | `]` | 6 |
+| `|` | `l` | 20 |
+| `|ε` | `le` | 14 |
+| `∅` | `x` | 9 |
+| `∅` | `.` | 6 |
+| `'` | `∅` | 5 |
 | `c` | `e` | 4 |
 | `∅` | `]` | 4 |
 | `∅` | `>` | 4 |
-| `∅` | `.` | 4 |
-| `'` | `∅` | 3 |
 | `∅` | `s` | 3 |
+| `∅` | `l` | 3 |
 
 `∅` means nothing.
 
 ## Three worst cases
 
-**case_017.png** (serif, 18 px, jpeg), 41%
+**case_030.png** (times-bold, 22 px, blur), 62%
 
-![case_017.png](../ocr_eval/data/images/case_017.png)
-
-Expected:
-```
-T -> a T d T | B
-X -> c X | ε
-```
-Read:
-```
-T -> S - eases
-X -> cX]le
-```
-
-**case_015.png** (mono, 15 px, jpeg), 56%
-
-![case_015.png](../ocr_eval/data/images/case_015.png)
+![case_030.png](../ocr_eval/data/images/case_030.png)
 
 Expected:
 ```
-A -> X a | c
-X -> X d | Y c | ε
+c(c|1)*1
 ```
 Read:
 ```
-A -> Xal|c
-X -> Rd: [| ¥ exe
+e(cll)*1
 ```
 
-**case_065.png** (mono, 22 px, blur), 56%
+**case_064.png** (mono, 15 px, clean), 62%
 
-![case_065.png](../ocr_eval/data/images/case_065.png)
+![case_064.png](../ocr_eval/data/images/case_064.png)
 
 Expected:
 ```
-X -> S d | c
-A -> A d | X b | ε
+S -> S - S | S * S | ( S ) | d
 ```
 Read:
 ```
-X -> >SdtI|c
-A -> >Ad|xXblfe
+Ss -> . S§-S | ]S*S | [ ( S ) ] | d
+```
+
+**case_094.png** (times, 22 px, jpeg), 62%
+
+![case_094.png](../ocr_eval/data/images/case_094.png)
+
+Expected:
+```
+S -> S * S | S / S | ( S ) | b
+```
+Read:
+```
+S -> 8S *#SUS/S 10S) Lb
 ```
 
 ## Method and limits
