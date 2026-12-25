@@ -1,5 +1,5 @@
 import unittest
-from compiler_solver.ocr import tidy
+from compiler_solver.ocr import tidy, add_arrow
 from compiler_solver.library import BUILT_IN
 from compiler_solver.solution import solve, to_markdown
 from compiler_solver.syntax.llk import check
@@ -63,6 +63,10 @@ class Basics(unittest.TestCase):
     def test_ocr_cleanup(self):
         self.assertEqual(tidy("1. E —> E + T\n| T\nF → ( E ) I id"),
                          "E -> E + T | T\nF -> ( E ) | id")
+
+    def test_ocr_arrows(self):
+        self.assertEqual(add_arrow("T > FT'", False), "T -> FT'")
+        self.assertEqual(add_arrow("E’ +TE’|€", True), "E’ -> +TE’|€")
 
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
