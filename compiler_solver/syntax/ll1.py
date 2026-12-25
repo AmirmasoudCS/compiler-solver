@@ -22,7 +22,7 @@ def parse(g, start, table, follow, tokens):
     stack, inp, rows, errors = [END, start], tokens + [END], [], 0
     for _ in range(1000):
         top, a = stack[-1], inp[0]
-        row = [" ".join(stack), " ".join(inp)]
+        row = [" ".join(reversed(stack)), " ".join(inp)]  # top on the left, $ on the right
         if top == END and a == END:
             rows.append(row + ["accept" if not errors else f"done, {errors} error(s)"])
             break
