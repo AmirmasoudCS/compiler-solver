@@ -64,13 +64,56 @@ def find_tesseract():
     return pytesseract
 
 
+def find_bars(line):
+    """(left, right) of each '|': very thin, taller than most glyphs, dips below
+    the baseline. OCR often reads it as l, I or ]."""
+    ink = line.point(lambda v: 255 if v < 160 else 0)
+    w, h = ink.size
+    glyphs = []
+    for a, b in runs(ink.crop((x, 0, x + 1, h)).getbbox() for x in range(w)):
+        _, top, _, bottom = ink.crop((a, 0, b, h)).getbbox()
+        glyphs.append((a, b, top, bottom))
+    if len(glyphs) < 3:
+        return []
+    middle = lambda values: sorted(values)[len(values) // 2]
+    base = middle([g[3] for g in glyphs])
+    usual = middle([g[3] - g[2] for g in glyphs])
+    return [(a, b) for a, b, top, bottom in glyphs
+            if b - a < (bottom - top) * 0.16 and bottom - top > usual * 1.15
+            and bottom > base + usual * 0.08]
+
+
+def read_line(tesseract, line):
+    """OCR the pieces between the bars and join them with ' | '."""
+    bars = find_bars(line)
+    whole = " ".join(tesseract.image_to_string(line, config="--psm 7").split())
+    if len(re.findall(r"\||/ ?(?=[ε€∈])", whole)) >= len(bars):  # no bar was lost, so trust the full line
+        return whole
+    edges = [0] + [x for bar in bars for x in bar] + [line.width]
+    parts = []
+    for left, right in zip(edges[::2], edges[1::2]):
+        piece = line.crop((left, 0, right, line.height))
+        if bars:
+            framed = piece.point(lambda v: v)
+            piece = framed.crop((-20, 0, framed.width + 20, framed.height))
+            piece.paste(255, (0, 0, 20, piece.height))
+            piece.paste(255, (piece.width - 20, 0, piece.width, piece.height))
+        text = " ".join(tesseract.image_to_string(piece, config="--psm 7").split())
+        if bars and not text:  # a lone symbol
+            text = tesseract.image_to_string(piece, config="--psm 10").strip()
+        if bars and text in ("e", "€", "∈"):  # an alternative on its own
+            text = "ε"
+        parts.append(text)
+    return " | ".join(parts).strip()
+
+
 def read_image(image):
     pytesseract = find_tesseract()
     image = image.convert("L")
     if image.width < 1600:  # small screenshots read much better enlarged
         scale = min(6, max(3, 1600 // image.width))
         image = image.resize((image.width * scale, image.height * scale), 1)  # smooth
-    read = [(" ".join(pytesseract.image_to_string(line, config="--psm 7").split()), arrow)
+    read = [(read_line(pytesseract, line), arrow)
             for line, arrow in split_lines(image)]
     grammar = any(arrow for _, arrow in read)
     return tidy("\n".join(add_arrow(text, erased) if grammar else text
