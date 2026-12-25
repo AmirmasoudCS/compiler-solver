@@ -1,0 +1,902 @@
+[
+ {
+  "image": "case_001.png",
+  "text": "F -> F * A | A\nT -> T / Y | Y\nS -> ( E ) | id",
+  "category": "expression",
+  "font": "serif",
+  "size": 15,
+  "arrow": "->",
+  "effect": "blur"
+ },
+ {
+  "image": "case_002.png",
+  "text": "R -> A R'\nT' -> - F T' | ε\nR -> ( Y ) | id",
+  "category": "ll1_epsilon",
+  "font": "serif",
+  "size": 18,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_003.png",
+  "text": "B -> i X t B | i X t B e B | d\nA -> a",
+  "category": "dangling_else",
+  "font": "sans",
+  "size": 22,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_004.png",
+  "text": "X -> X + X | X / X | ( X ) | a",
+  "category": "ambiguous",
+  "font": "mono",
+  "size": 28,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_005.png",
+  "text": "F -> S c | a\nB -> B c | T d | ε",
+  "category": "left_recursion",
+  "font": "serif",
+  "size": 28,
+  "arrow": "→",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_006.png",
+  "text": "B -> d c A | d c R\nT -> c | ε\nY -> b Y | d",
+  "category": "left_factoring",
+  "font": "times",
+  "size": 22,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_007.png",
+  "text": "Y -> d Y b Y | S\nR -> c R | ε",
+  "category": "nested",
+  "font": "sans",
+  "size": 22,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_008.png",
+  "text": "expr -> expr + term | term\nterm -> term + factor | factor\nfactor -> digit | ( expr )",
+  "category": "words",
+  "font": "sans",
+  "size": 22,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_009.png",
+  "text": "stmt -> if expr then stmt | other\nexpr -> id | num",
+  "category": "statements",
+  "font": "times-bold",
+  "size": 22,
+  "arrow": "->",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_010.png",
+  "text": "b+1*(b|1)",
+  "category": "regex",
+  "font": "serif",
+  "size": 18,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_011.png",
+  "text": "S -> S - Y | Y\nX -> X + R | R\nE -> ( T ) | id",
+  "category": "expression",
+  "font": "mono",
+  "size": 15,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_012.png",
+  "text": "T -> X T'\nR' -> - X R' | ε\nA -> ( S ) | id",
+  "category": "ll1_epsilon",
+  "font": "mono",
+  "size": 18,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_013.png",
+  "text": "S -> i E t S | i E t S e S | b\nT -> c",
+  "category": "dangling_else",
+  "font": "times",
+  "size": 18,
+  "arrow": "->",
+  "effect": "blur"
+ },
+ {
+  "image": "case_014.png",
+  "text": "X -> X + X | X - X | ( X ) | b",
+  "category": "ambiguous",
+  "font": "serif",
+  "size": 15,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_015.png",
+  "text": "A -> X a | c\nX -> X d | Y c | ε",
+  "category": "left_recursion",
+  "font": "mono",
+  "size": 15,
+  "arrow": "->",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_016.png",
+  "text": "X -> a b S | a b R\nX -> a | ε\nE -> d E | a",
+  "category": "left_factoring",
+  "font": "sans",
+  "size": 18,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_017.png",
+  "text": "T -> a T d T | B\nX -> c X | ε",
+  "category": "nested",
+  "font": "serif",
+  "size": 18,
+  "arrow": "→",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_018.png",
+  "text": "expr -> expr + term | term\nterm -> term - factor | factor\nfactor -> digit | ( expr )",
+  "category": "words",
+  "font": "mono",
+  "size": 22,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_019.png",
+  "text": "stmt -> if expr then stmt | other\nexpr -> id | num",
+  "category": "statements",
+  "font": "serif",
+  "size": 28,
+  "arrow": "->",
+  "effect": "blur"
+ },
+ {
+  "image": "case_020.png",
+  "text": "(a1|1)*a?",
+  "category": "regex",
+  "font": "sans",
+  "size": 18,
+  "arrow": "->",
+  "effect": "blur"
+ },
+ {
+  "image": "case_021.png",
+  "text": "E -> E * X | X\nS -> S + B | B\nY -> ( A ) | id",
+  "category": "expression",
+  "font": "times-bold",
+  "size": 18,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_022.png",
+  "text": "S -> B S'\nX' -> / E X' | ε\nT -> ( B ) | id",
+  "category": "ll1_epsilon",
+  "font": "sans",
+  "size": 18,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_023.png",
+  "text": "B -> i R t B | i R t B e B | a\nB -> a",
+  "category": "dangling_else",
+  "font": "sans",
+  "size": 22,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_024.png",
+  "text": "Y -> Y * Y | Y + Y | ( Y ) | a",
+  "category": "ambiguous",
+  "font": "sans",
+  "size": 22,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_025.png",
+  "text": "X -> B b | a\nA -> A d | E b | ε",
+  "category": "left_recursion",
+  "font": "serif",
+  "size": 15,
+  "arrow": "->",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_026.png",
+  "text": "R -> d a F | d a X\nR -> a | ε\nE -> c E | a",
+  "category": "left_factoring",
+  "font": "sans",
+  "size": 15,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_027.png",
+  "text": "B -> a B c B | S\nB -> d B | ε",
+  "category": "nested",
+  "font": "times",
+  "size": 28,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_028.png",
+  "text": "expr -> expr + term | term\nterm -> term - factor | factor\nfactor -> digit | ( expr )",
+  "category": "words",
+  "font": "times-bold",
+  "size": 22,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_029.png",
+  "text": "stmt -> if expr then stmt | other\nexpr -> id | num",
+  "category": "statements",
+  "font": "sans",
+  "size": 15,
+  "arrow": "->",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_030.png",
+  "text": "c(c|1)*1",
+  "category": "regex",
+  "font": "times-bold",
+  "size": 22,
+  "arrow": "->",
+  "effect": "blur"
+ },
+ {
+  "image": "case_031.png",
+  "text": "T -> T + X | X\nR -> R - A | A\nS -> ( E ) | id",
+  "category": "expression",
+  "font": "sans",
+  "size": 22,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_032.png",
+  "text": "E -> R E'\nB' -> - E B' | ε\nF -> ( R ) | id",
+  "category": "ll1_epsilon",
+  "font": "times-bold",
+  "size": 18,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_033.png",
+  "text": "R -> i X t R | i X t R e R | b\nA -> b",
+  "category": "dangling_else",
+  "font": "mono",
+  "size": 22,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_034.png",
+  "text": "B -> B - B | B + B | ( B ) | d",
+  "category": "ambiguous",
+  "font": "serif",
+  "size": 28,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_035.png",
+  "text": "F -> X b | c\nF -> F d | A b | ε",
+  "category": "left_recursion",
+  "font": "times-bold",
+  "size": 18,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_036.png",
+  "text": "R -> b d Y | b d F\nB -> d | ε\nY -> d Y | b",
+  "category": "left_factoring",
+  "font": "sans",
+  "size": 28,
+  "arrow": "→",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_037.png",
+  "text": "X -> d X c X | S\nT -> a T | ε",
+  "category": "nested",
+  "font": "times-bold",
+  "size": 15,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_038.png",
+  "text": "expr -> expr / term | term\nterm -> term - factor | factor\nfactor -> digit | ( expr )",
+  "category": "words",
+  "font": "serif",
+  "size": 28,
+  "arrow": "->",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_039.png",
+  "text": "stmt -> if expr then stmt | other\nexpr -> id | num",
+  "category": "statements",
+  "font": "times",
+  "size": 15,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_040.png",
+  "text": "c(c|d)*d",
+  "category": "regex",
+  "font": "sans",
+  "size": 22,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_041.png",
+  "text": "X -> X - T | T\nE -> E / Y | Y\nB -> ( R ) | id",
+  "category": "expression",
+  "font": "times-bold",
+  "size": 18,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_042.png",
+  "text": "S -> A S'\nA' -> + F A' | ε\nF -> ( R ) | id",
+  "category": "ll1_epsilon",
+  "font": "mono",
+  "size": 15,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_043.png",
+  "text": "E -> i T t E | i T t E e E | c\nT -> a",
+  "category": "dangling_else",
+  "font": "times",
+  "size": 15,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_044.png",
+  "text": "R -> R + R | R - R | ( R ) | a",
+  "category": "ambiguous",
+  "font": "serif",
+  "size": 15,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_045.png",
+  "text": "B -> F a | b\nE -> E d | S a | ε",
+  "category": "left_recursion",
+  "font": "mono",
+  "size": 28,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_046.png",
+  "text": "X -> c d A | c d S\nX -> d | ε\nS -> a S | b",
+  "category": "left_factoring",
+  "font": "sans",
+  "size": 15,
+  "arrow": "→",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_047.png",
+  "text": "E -> d E b E | T\nR -> a R | ε",
+  "category": "nested",
+  "font": "mono",
+  "size": 22,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_048.png",
+  "text": "expr -> expr - term | term\nterm -> term * factor | factor\nfactor -> digit | ( expr )",
+  "category": "words",
+  "font": "sans",
+  "size": 28,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_049.png",
+  "text": "stmt -> if expr then stmt | other\nexpr -> id | num",
+  "category": "statements",
+  "font": "times-bold",
+  "size": 22,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_050.png",
+  "text": "c(c|1)*1",
+  "category": "regex",
+  "font": "sans",
+  "size": 18,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_051.png",
+  "text": "T -> T - S | S\nE -> E - X | X\nF -> ( E ) | id",
+  "category": "expression",
+  "font": "mono",
+  "size": 28,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_052.png",
+  "text": "R -> S R'\nT' -> / R T' | ε\nE -> ( R ) | id",
+  "category": "ll1_epsilon",
+  "font": "serif",
+  "size": 15,
+  "arrow": "->",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_053.png",
+  "text": "A -> i R t A | i R t A e A | c\nA -> a",
+  "category": "dangling_else",
+  "font": "serif",
+  "size": 22,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_054.png",
+  "text": "X -> X - X | X * X | ( X ) | d",
+  "category": "ambiguous",
+  "font": "times",
+  "size": 18,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_055.png",
+  "text": "T -> S b | d\nY -> Y b | T c | ε",
+  "category": "left_recursion",
+  "font": "times-bold",
+  "size": 28,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_056.png",
+  "text": "B -> d c T | d c X\nA -> b | ε\nR -> b R | d",
+  "category": "left_factoring",
+  "font": "serif",
+  "size": 22,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_057.png",
+  "text": "E -> a E d E | X\nE -> a E | ε",
+  "category": "nested",
+  "font": "times-bold",
+  "size": 15,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_058.png",
+  "text": "expr -> expr + term | term\nterm -> term / factor | factor\nfactor -> digit | ( expr )",
+  "category": "words",
+  "font": "sans",
+  "size": 18,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_059.png",
+  "text": "stmt -> if expr then stmt | other\nexpr -> id | num",
+  "category": "statements",
+  "font": "times",
+  "size": 22,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_060.png",
+  "text": "c(c|0)*0",
+  "category": "regex",
+  "font": "mono",
+  "size": 22,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_061.png",
+  "text": "T -> T * A | A\nS -> S / Y | Y\nB -> ( R ) | id",
+  "category": "expression",
+  "font": "times-bold",
+  "size": 15,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_062.png",
+  "text": "S -> F S'\nB' -> - A B' | ε\nT -> ( S ) | id",
+  "category": "ll1_epsilon",
+  "font": "serif",
+  "size": 22,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_063.png",
+  "text": "S -> i Y t S | i Y t S e S | c\nS -> c",
+  "category": "dangling_else",
+  "font": "serif",
+  "size": 18,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_064.png",
+  "text": "S -> S - S | S * S | ( S ) | d",
+  "category": "ambiguous",
+  "font": "mono",
+  "size": 15,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_065.png",
+  "text": "X -> S d | c\nA -> A d | X b | ε",
+  "category": "left_recursion",
+  "font": "mono",
+  "size": 22,
+  "arrow": "->",
+  "effect": "blur"
+ },
+ {
+  "image": "case_066.png",
+  "text": "Y -> c b R | c b F\nA -> a | ε\nX -> c X | d",
+  "category": "left_factoring",
+  "font": "times-bold",
+  "size": 28,
+  "arrow": "→",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_067.png",
+  "text": "S -> b S c S | Y\nA -> c A | ε",
+  "category": "nested",
+  "font": "serif",
+  "size": 22,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_068.png",
+  "text": "expr -> expr + term | term\nterm -> term / factor | factor\nfactor -> digit | ( expr )",
+  "category": "words",
+  "font": "sans",
+  "size": 18,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_069.png",
+  "text": "stmt -> if expr then stmt | other\nexpr -> id | num",
+  "category": "statements",
+  "font": "sans",
+  "size": 28,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_070.png",
+  "text": "(0a|a)*0?",
+  "category": "regex",
+  "font": "times",
+  "size": 15,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_071.png",
+  "text": "B -> B * A | A\nF -> F * T | T\nX -> ( F ) | id",
+  "category": "expression",
+  "font": "serif",
+  "size": 15,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_072.png",
+  "text": "Y -> E Y'\nE' -> * R E' | ε\nA -> ( R ) | id",
+  "category": "ll1_epsilon",
+  "font": "times-bold",
+  "size": 22,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_073.png",
+  "text": "Y -> i F t Y | i F t Y e Y | d\nX -> c",
+  "category": "dangling_else",
+  "font": "times-bold",
+  "size": 18,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_074.png",
+  "text": "F -> F * F | F / F | ( F ) | b",
+  "category": "ambiguous",
+  "font": "sans",
+  "size": 18,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_075.png",
+  "text": "R -> A c | d\nE -> E d | T b | ε",
+  "category": "left_recursion",
+  "font": "sans",
+  "size": 15,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_076.png",
+  "text": "T -> a d B | a d Y\nR -> c | ε\nT -> c T | b",
+  "category": "left_factoring",
+  "font": "times",
+  "size": 18,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_077.png",
+  "text": "X -> d X c X | Y\nX -> d X | ε",
+  "category": "nested",
+  "font": "serif",
+  "size": 22,
+  "arrow": "->",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_078.png",
+  "text": "expr -> expr * term | term\nterm -> term * factor | factor\nfactor -> digit | ( expr )",
+  "category": "words",
+  "font": "sans",
+  "size": 15,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_079.png",
+  "text": "stmt -> if expr then stmt | other\nexpr -> id | num",
+  "category": "statements",
+  "font": "sans",
+  "size": 18,
+  "arrow": "→",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_080.png",
+  "text": "1(1|b)*b",
+  "category": "regex",
+  "font": "mono",
+  "size": 28,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_081.png",
+  "text": "Y -> Y * A | A\nB -> B - T | T\nA -> ( T ) | id",
+  "category": "expression",
+  "font": "mono",
+  "size": 18,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_082.png",
+  "text": "S -> E S'\nS' -> - T S' | ε\nX -> ( A ) | id",
+  "category": "ll1_epsilon",
+  "font": "times-bold",
+  "size": 15,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_083.png",
+  "text": "X -> i T t X | i T t X e X | a\nB -> a",
+  "category": "dangling_else",
+  "font": "sans",
+  "size": 28,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_084.png",
+  "text": "X -> X - X | X / X | ( X ) | b",
+  "category": "ambiguous",
+  "font": "times",
+  "size": 28,
+  "arrow": "→",
+  "effect": "gray"
+ },
+ {
+  "image": "case_085.png",
+  "text": "F -> R a | d\nF -> F b | S c | ε",
+  "category": "left_recursion",
+  "font": "sans",
+  "size": 18,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_086.png",
+  "text": "F -> c b E | c b R\nF -> a | ε\nT -> c T | d",
+  "category": "left_factoring",
+  "font": "times",
+  "size": 15,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_087.png",
+  "text": "F -> a F d F | B\nR -> c R | ε",
+  "category": "nested",
+  "font": "times-bold",
+  "size": 15,
+  "arrow": "→",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_088.png",
+  "text": "expr -> expr - term | term\nterm -> term + factor | factor\nfactor -> digit | ( expr )",
+  "category": "words",
+  "font": "sans",
+  "size": 28,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_089.png",
+  "text": "stmt -> if expr then stmt | other\nexpr -> id | num",
+  "category": "statements",
+  "font": "times",
+  "size": 18,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_090.png",
+  "text": "(d|a)*daa",
+  "category": "regex",
+  "font": "sans",
+  "size": 15,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_091.png",
+  "text": "A -> A / X | X\nS -> S / Y | Y\nT -> ( Y ) | id",
+  "category": "expression",
+  "font": "sans",
+  "size": 15,
+  "arrow": "→",
+  "effect": "blur"
+ },
+ {
+  "image": "case_092.png",
+  "text": "B -> A B'\nX' -> * Y X' | ε\nR -> ( A ) | id",
+  "category": "ll1_epsilon",
+  "font": "mono",
+  "size": 15,
+  "arrow": "→",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_093.png",
+  "text": "S -> i A t S | i A t S e S | c\nY -> d",
+  "category": "dangling_else",
+  "font": "mono",
+  "size": 22,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_094.png",
+  "text": "S -> S * S | S / S | ( S ) | b",
+  "category": "ambiguous",
+  "font": "times",
+  "size": 22,
+  "arrow": "->",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_095.png",
+  "text": "Y -> X d | a\nR -> R a | S d | ε",
+  "category": "left_recursion",
+  "font": "times-bold",
+  "size": 15,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_096.png",
+  "text": "T -> c d R | c d B\nY -> c | ε\nX -> b X | a",
+  "category": "left_factoring",
+  "font": "sans",
+  "size": 22,
+  "arrow": "→",
+  "effect": "clean"
+ },
+ {
+  "image": "case_097.png",
+  "text": "A -> a A b A | F\nT -> a T | ε",
+  "category": "nested",
+  "font": "times",
+  "size": 15,
+  "arrow": "→",
+  "effect": "jpeg"
+ },
+ {
+  "image": "case_098.png",
+  "text": "expr -> expr - term | term\nterm -> term - factor | factor\nfactor -> digit | ( expr )",
+  "category": "words",
+  "font": "sans",
+  "size": 28,
+  "arrow": "->",
+  "effect": "gray"
+ },
+ {
+  "image": "case_099.png",
+  "text": "stmt -> if expr then stmt | other\nexpr -> id | num",
+  "category": "statements",
+  "font": "serif",
+  "size": 22,
+  "arrow": "->",
+  "effect": "clean"
+ },
+ {
+  "image": "case_100.png",
+  "text": "(1*|c*)*",
+  "category": "regex",
+  "font": "times-bold",
+  "size": 28,
+  "arrow": "->",
+  "effect": "gray"
+ }
+]
