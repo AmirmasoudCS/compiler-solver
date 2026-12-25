@@ -51,7 +51,8 @@ def split_lines(image):
     return lines
 
 
-def read_image(image):
+def find_tesseract():
+    """Return pytesseract, pointed at the program even if it is not on PATH."""
     try:
         import pytesseract
     except ImportError:
@@ -60,6 +61,11 @@ def read_image(image):
         if not WINDOWS_EXE.exists():
             raise ValueError("Install the Tesseract program first (see the README).")
         pytesseract.pytesseract.tesseract_cmd = str(WINDOWS_EXE)
+    return pytesseract
+
+
+def read_image(image):
+    pytesseract = find_tesseract()
     image = image.convert("L")
     if image.width < 1600:  # small screenshots read much better enlarged
         scale = min(6, max(3, 1600 // image.width))
