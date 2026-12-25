@@ -73,6 +73,11 @@ class Basics(unittest.TestCase):
         self.assertEqual(tidy("expr -> expr + term | term\nferm -> term * d | ( expr)"),
                          "expr -> expr + term | term\nterm -> term * d | ( expr )")
 
+    def test_stack_has_dollar_on_right(self):
+        rows = LL1Solver("S -> a S | b").trace("a b").rows
+        self.assertEqual(rows[0][0], "S $")
+        self.assertEqual(rows[1][0], "a S $")
+
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
         self.assertTrue(s.accepts("aabb"))
