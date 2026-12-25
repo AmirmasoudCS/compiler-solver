@@ -17,14 +17,12 @@ def autosize(frame, tree, table):
         if width < 100 or height < 50 or (width, height) == last[0]:
             return
         last[0] = (width, height)
-        # fill the width, but keep at least 15 rows visible in long tables
-        by_width = width / sum(natural)
-        by_height = height / ((min(len(table.rows), 15) + 1) * line * 1.5)
-        scale = max(1.0, min(by_width, by_height, 2.2))
-        size = max(points, int(points * scale))
-        name = f"Fit{size}.Treeview"
+        # rows share the height; long tables stay readable and scroll
+        row = max(int(line * 1.5), min(height // (len(table.rows) + 1), line * 6))
+        size = int(points * max(1.0, min(row / (line * 1.8), 3.0)))
+        name = f"Fit{size}x{row}.Treeview"
         style = ttk.Style()
-        style.configure(name, font=(family, size), rowheight=int(line * size / points * 1.5))
+        style.configure(name, font=(family, size), rowheight=row)
         style.configure(name + ".Heading", font=(family, size, "bold"))
         tree.configure(style=name)
         widths = [int(w * size / points * 1.08) for w in natural]
