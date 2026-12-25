@@ -68,6 +68,11 @@ class Basics(unittest.TestCase):
         self.assertEqual(add_arrow("T > FT'", False), "T -> FT'")
         self.assertEqual(add_arrow("E’ +TE’|€", True), "E’ -> +TE’|€")
 
+    def test_ocr_words(self):
+        self.assertEqual(add_arrow("factor digit | ( expr)", True), "factor -> digit | ( expr)")
+        self.assertEqual(tidy("expr -> expr + term | term\nferm -> term * d | ( expr)"),
+                         "expr -> expr + term | term\nterm -> term * d | ( expr )")
+
     def test_regex(self):
         s = RegexSolver("(a|b)*abb")
         self.assertTrue(s.accepts("aabb"))
