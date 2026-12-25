@@ -3,339 +3,339 @@ case_001.png,"F -> F * A | A
 T -> T / Y | Y
 S -> ( E ) | id",expression,serif,15,->,blur,"F -> F*A|A
 T -> T/Y|Y
-S -> (E)|id",1.0,1.0,True,True,0.8431987762451172
+S -> (E)|id",1.0,1.0,True,True,0.7868432998657227
 case_002.png,"R -> A R'
 T' -> - F T' | ε
 R -> ( Y ) | id",ll1_epsilon,serif,18,->,clean,"R -> AR'
 T -> -FT'le
-R -> (Y)|id",0.8888888888888888,0.9259259259259259,False,False,0.8125855922698975
+R -> (Y)|id",0.8888888888888888,0.9259259259259259,False,False,0.8423416614532471
 case_003.png,"B -> i X t B | i X t B e B | d
 A -> a",dangling_else,sans,22,→,blur,"B -> ixXtBlJixtBeBld
-A -> a",0.7619047619047619,0.8095238095238095,False,False,0.5926845073699951
-case_004.png,X -> X + X | X / X | ( X ) | a,ambiguous,mono,28,→,gray,X -> X+X|X/X|(X)]a,0.9375,0.6875,False,False,0.2918703556060791
+A -> a",0.7619047619047619,0.8095238095238095,False,False,0.5575213432312012
+case_004.png,X -> X + X | X / X | ( X ) | a,ambiguous,mono,28,→,gray,X -> X+X|X/X|(X)]a,0.9375,0.6875,False,False,0.2949559688568115
 case_005.png,"F -> S c | a
 B -> B c | T d | ε",left_recursion,serif,28,→,jpeg,"E -> Scla
-B -> Be|Tdle",0.7222222222222222,0.6666666666666667,False,False,0.5936172008514404
+B -> Be|Tdle",0.7222222222222222,0.6666666666666667,False,False,0.615109920501709
 case_006.png,"B -> d c A | d c R
 T -> c | ε
 Y -> b Y | d",left_factoring,times,22,→,clean,"B -> dcAldcR
 T -> cle
-Y -> bYld",0.84,0.64,False,False,0.8376681804656982
+Y -> bYld",0.84,0.64,False,False,0.8784294128417969
 case_007.png,"Y -> d Y b Y | S
 R -> c R | ε",nested,sans,22,->,clean,"Y -> dYbY|{S
-R -> cRlie",0.7647058823529411,0.8235294117647058,False,False,0.5873284339904785
+R -> cRlie",0.7647058823529411,0.8235294117647058,False,False,0.6152071952819824
 case_008.png,"expr -> expr + term | term
 term -> term + factor | factor
 factor -> digit | ( expr )",words,sans,22,→,gray,"expr -> expr + term | term
 term -> term + factor | factor
-factor -> digit | ( expr )",1.0,0.8939393939393939,True,False,0.9091393947601318
+factor -> digit | ( expr )",1.0,0.8939393939393939,True,False,0.9038026332855225
 case_009.png,"stmt -> if expr then stmt | other
 expr -> id | num",statements,times-bold,22,->,jpeg,"stmt -> if expr then stmt | other
-expr -> id | num",1.0,0.9487179487179487,True,False,0.5783600807189941
-case_010.png,b+1*(b|1),regex,serif,18,→,blur,b+1*(b]1),0.8888888888888888,1.0,False,True,0.2964794635772705
+expr -> id | num",1.0,0.9487179487179487,True,False,0.6660921573638916
+case_010.png,b+1*(b|1),regex,serif,18,→,blur,b+1*(b]1),0.8888888888888888,1.0,False,True,0.3042886257171631
 case_011.png,"S -> S - Y | Y
 X -> X + R | R
 E -> ( T ) | id",expression,mono,15,->,gray,"S -> S§-Y]|Y
 X -> X+R|R
-E -> (T) | id",0.9259259259259259,0.7037037037037037,False,False,0.9223423004150391
+E -> (T) | id",0.9259259259259259,0.7037037037037037,False,False,0.8361191749572754
 case_012.png,"T -> X T'
 R' -> - X R' | ε
 A -> ( S ) | id",ll1_epsilon,mono,18,->,clean,"T -> >XT'
 R' -> - XR' | ε
-A -> (Ss) | id",0.9259259259259259,0.962962962962963,False,False,0.9110846519470215
+A -> (Ss) | id",0.9259259259259259,0.962962962962963,False,False,0.8268859386444092
 case_013.png,"S -> i E t S | i E t S e S | b
 T -> c",dangling_else,times,18,->,blur,"S -> iEtSliEtSeSlIb
-T -> c",0.8571428571428572,0.8571428571428572,False,False,0.5914525985717773
-case_014.png,X -> X + X | X - X | ( X ) | b,ambiguous,serif,15,->,clean,X -> X+X|X-X|(X)|b,1.0,0.9375,True,False,0.30783891677856445
+T -> c",0.8571428571428572,0.8571428571428572,False,False,0.49141979217529297
+case_014.png,X -> X + X | X - X | ( X ) | b,ambiguous,serif,15,->,clean,X -> X+X|X-X|(X)|b,1.0,0.9375,True,False,0.2717559337615967
 case_015.png,"A -> X a | c
 X -> X d | Y c | ε",left_recursion,mono,15,->,jpeg,"A -> Xal|c
-X -> Rd: [| ¥ exe",0.5555555555555556,0.33333333333333337,False,False,0.5771939754486084
+X -> Rd: [| ¥ exe",0.5555555555555556,0.33333333333333337,False,False,0.5114140510559082
 case_016.png,"X -> a b S | a b R
 X -> a | ε
 E -> d E | a",left_factoring,sans,18,→,clean,"X -> abS|abR
 X -> ale
-E -> dEla",0.88,0.76,False,False,0.7795016765594482
+E -> dEla",0.88,0.76,False,False,0.7862651348114014
 case_017.png,"T -> a T d T | B
 X -> c X | ε",nested,serif,18,→,jpeg,"T -> S - eases
-X -> cX]le",0.4117647058823529,0.47058823529411764,False,False,0.5668110847473145
+X -> cX]le",0.4117647058823529,0.47058823529411764,False,False,0.5591533184051514
 case_018.png,"expr -> expr + term | term
 term -> term - factor | factor
 factor -> digit | ( expr )",words,mono,22,->,clean,"expr -> 7 expr + term | term
 term -> = term - factor | factor
-factor -> > digit \ ( expr )",0.9393939393939394,0.9545454545454546,False,False,0.9295942783355713
+factor -> > digit \ ( expr )",0.9393939393939394,0.9545454545454546,False,False,0.8163566589355469
 case_019.png,"stmt -> if expr then stmt | other
 expr -> id | num",statements,serif,28,->,blur,"stmt -> —_—sif expr then stmt | other
-expr -> —— id | num",0.8461538461538461,0.9230769230769231,False,False,0.5921812057495117
-case_020.png,(a1|1)*a?,regex,sans,18,->,blur,(al|1)*a?,0.8888888888888888,0.8888888888888888,False,False,0.30347657203674316
+expr -> —— id | num",0.8461538461538461,0.9230769230769231,False,False,0.5878281593322754
+case_020.png,(a1|1)*a?,regex,sans,18,->,blur,(al|1)*a?,0.8888888888888888,0.8888888888888888,False,False,0.29915499687194824
 case_021.png,"E -> E * X | X
 S -> S + B | B
 Y -> ( A ) | id",expression,times-bold,18,→,blur,"E -> E*X|X
 S -> S+B|B
-Y -> (A )lid",0.962962962962963,0.6666666666666667,False,False,0.8286721706390381
+Y -> (A )lid",0.962962962962963,0.6666666666666667,False,False,0.809622049331665
 case_022.png,"S -> B S'
 X' -> / E X' | ε
 T -> ( B ) | id",ll1_epsilon,sans,18,->,clean,"S -> BS'
 X' -> . f/EX'le
-T -> (B) | id",0.8518518518518519,0.9259259259259259,False,False,0.7726504802703857
+T -> (B) | id",0.8518518518518519,0.9259259259259259,False,False,0.7804195880889893
 case_023.png,"B -> i R t B | i R t B e B | a
 B -> a",dangling_else,sans,22,→,blur,"B -> iRtB/JiRtBeBla
-B -> a",0.8571428571428572,0.8095238095238095,False,False,0.5216593742370605
-case_024.png,Y -> Y * Y | Y + Y | ( Y ) | a,ambiguous,sans,22,→,clean,Y -> Y*Y/|Y+Y|(Y)]a,0.875,0.8125,False,False,0.2896745204925537
+B -> a",0.8571428571428572,0.8095238095238095,False,False,0.5122368335723877
+case_024.png,Y -> Y * Y | Y + Y | ( Y ) | a,ambiguous,sans,22,→,clean,Y -> Y*Y/|Y+Y|(Y)]a,0.875,0.8125,False,False,0.3143310546875
 case_025.png,"X -> B b | a
 A -> A d | E b | ε",left_recursion,serif,15,->,jpeg,"xX -> Bbla
-A -> <Ad|Eble",0.7222222222222222,0.8888888888888888,False,False,0.5168581008911133
+A -> <Ad|Eble",0.7222222222222222,0.8888888888888888,False,False,0.5645790100097656
 case_026.png,"R -> d a F | d a X
 R -> a | ε
 E -> c E | a",left_factoring,sans,15,->,gray,"R -> daFi|daxX
 R -> ale
-E -> cEla",0.8,0.6799999999999999,False,False,0.7692210674285889
+E -> cEla",0.8,0.6799999999999999,False,False,0.7227585315704346
 case_027.png,"B -> a B c B | S
 B -> d B | ε",nested,times,28,→,clean,"B -> aBcB|S
-B -> dBle",0.8823529411764706,0.6470588235294117,False,False,0.5328447818756104
+B -> dBle",0.8823529411764706,0.6470588235294117,False,False,0.5204997062683105
 case_028.png,"expr -> expr + term | term
 term -> term - factor | factor
 factor -> digit | ( expr )",words,times-bold,22,→,gray,"expr -> expr + term | term
 term -> term - factor | factor
-factor -> digit | ( expr )",1.0,0.8939393939393939,True,False,0.8214991092681885
+factor -> digit | ( expr )",1.0,0.8939393939393939,True,False,0.7881102561950684
 case_029.png,"stmt -> if expr then stmt | other
 expr -> id | num",statements,sans,15,->,jpeg,"stint -> if expr then stmt | other
-expr -> id | num",0.9487179487179487,0.9743589743589743,False,False,0.5379776954650879
-case_030.png,c(c|1)*1,regex,times-bold,22,->,blur,e(cll)*1,0.625,0.625,False,False,0.23105525970458984
+expr -> id | num",0.9487179487179487,0.9743589743589743,False,False,0.5457816123962402
+case_030.png,c(c|1)*1,regex,times-bold,22,->,blur,e(cll)*1,0.625,0.625,False,False,0.2710418701171875
 case_031.png,"T -> T + X | X
 R -> R - A | A
 S -> ( E ) | id",expression,sans,22,→,blur,"T -> T+X|X
 R -> R-AJA
-S -> S (E)| id",0.9259259259259259,0.8518518518518519,False,False,0.8863644599914551
+S -> S (E)| id",0.9259259259259259,0.8518518518518519,False,False,0.7939770221710205
 case_032.png,"E -> R E'
 B' -> - E B' | ε
 F -> ( R ) | id",ll1_epsilon,times-bold,18,->,clean,"E -> RE'
 B' -> -EB'le
-F -> (R) lid",0.8888888888888888,0.8888888888888888,False,False,0.9511346817016602
+F -> (R) lid",0.8888888888888888,0.8888888888888888,False,False,0.7165658473968506
 case_033.png,"R -> i X t R | i X t R e R | b
 A -> b",dangling_else,mono,22,→,clean,"R -> ixXtR|iXtReRI|b
-A -> b",0.9047619047619048,0.8571428571428572,False,False,0.5678632259368896
-case_034.png,B -> B - B | B + B | ( B ) | d,ambiguous,serif,28,->,gray,B -> B-B|IB+B|(B)|d,0.9375,0.9375,False,False,0.2916133403778076
+A -> b",0.9047619047619048,0.8571428571428572,False,False,0.5513813495635986
+case_034.png,B -> B - B | B + B | ( B ) | d,ambiguous,serif,28,->,gray,B -> B-B|IB+B|(B)|d,0.9375,0.9375,False,False,0.2763092517852783
 case_035.png,"F -> X b | c
 F -> F d | A b | ε",left_recursion,times-bold,18,->,gray,"F -> Xble
-F -> FdlAble",0.7222222222222222,0.7222222222222222,False,False,0.7133841514587402
+F -> FdlAble",0.7222222222222222,0.7222222222222222,False,False,0.533963680267334
 case_036.png,"R -> b d Y | b d F
 B -> d | ε
 Y -> d Y | b",left_factoring,sans,28,→,jpeg,"R -> bdY|bdF
 B -> dle
-Y -> dY|b",0.92,0.88,False,False,1.212824821472168
+Y -> dY|b",0.92,0.88,False,False,0.817166805267334
 case_037.png,"X -> d X c X | S
 T -> a T | ε",nested,times-bold,15,->,clean,"X -> dXcX|S
-T -> aTle",0.8823529411764706,0.7647058823529411,False,False,0.7012507915496826
+T -> aTle",0.8823529411764706,0.7647058823529411,False,False,0.5374705791473389
 case_038.png,"expr -> expr / term | term
 term -> term - factor | factor
 factor -> digit | ( expr )",words,serif,28,->,jpeg,"expr -> expr / term | term
 term -> term - factor | factor
-factor -> digit | ( expr )",1.0,0.9545454545454546,True,False,1.075343370437622
+factor -> digit | ( expr )",1.0,0.9545454545454546,True,False,0.710613489151001
 case_039.png,"stmt -> if expr then stmt | other
 expr -> id | num",statements,times,15,→,gray,"stmt -> if expr then stmt | other
-expr -> id | num",1.0,0.8717948717948718,True,False,0.8783485889434814
-case_040.png,c(c|d)*d,regex,sans,22,->,clean,c(c|d)*d,1.0,1.0,True,True,0.453113317489624
+expr -> id | num",1.0,0.8717948717948718,True,False,0.5360453128814697
+case_040.png,c(c|d)*d,regex,sans,22,->,clean,c(c|d)*d,1.0,1.0,True,True,0.27597928047180176
 case_041.png,"X -> X - T | T
 E -> E / Y | Y
 B -> ( R ) | id",expression,times-bold,18,→,clean,"X -> X-T|T
 E -> E/Y|Y
-B -> (R) lid",0.962962962962963,0.7037037037037037,False,False,1.2952709197998047
+B -> (R) lid",0.962962962962963,0.7037037037037037,False,False,0.6916379928588867
 case_042.png,"S -> A S'
 A' -> + F A' | ε
 F -> ( R ) | id",ll1_epsilon,mono,15,→,gray,"S -> AS'
 A' -> +FA' | ε
-F -> (R) | id",1.0,0.5925925925925926,True,False,1.3261768817901611
+F -> (R) | id",1.0,0.5925925925925926,True,False,0.7582471370697021
 case_043.png,"E -> i T t E | i T t E e E | c
 T -> a",dangling_else,times,15,→,clean,"E -> iTtEliTtBeEBlc
-T -> a",0.8095238095238095,0.7142857142857143,False,False,0.807915449142456
-case_044.png,R -> R + R | R - R | ( R ) | a,ambiguous,serif,15,→,blur,R -> : R+R|R-R|(R)]a,0.875,0.6875,False,False,0.45874857902526855
+T -> a",0.8095238095238095,0.7142857142857143,False,False,0.47844409942626953
+case_044.png,R -> R + R | R - R | ( R ) | a,ambiguous,serif,15,→,blur,R -> : R+R|R-R|(R)]a,0.875,0.6875,False,False,0.27359580993652344
 case_045.png,"B -> F a | b
 E -> E d | S a | ε",left_recursion,mono,28,→,clean,"B -> Fa |b
-E -> Ed|Sal|e",0.8888888888888888,0.6111111111111112,False,False,1.0547490119934082
+E -> Ed|Sal|e",0.8888888888888888,0.6111111111111112,False,False,0.5499289035797119
 case_046.png,"X -> c d A | c d S
 X -> d | ε
 S -> a S | b",left_factoring,sans,15,→,jpeg,"xX -> «¢dA|cds
 X -> K « die
-S -> aS|b",0.6799999999999999,0.8,False,False,1.4920802116394043
+S -> aS|b",0.6799999999999999,0.8,False,False,0.7571582794189453
 case_047.png,"E -> d E b E | T
 R -> a R | ε",nested,mono,22,→,blur,"E -> dEbeE|T
-R -> aRfe",0.8235294117647058,0.5294117647058824,False,False,0.9678726196289062
+R -> aRfe",0.8235294117647058,0.5294117647058824,False,False,0.5386011600494385
 case_048.png,"expr -> expr - term | term
 term -> term * factor | factor
 factor -> digit | ( expr )",words,sans,28,->,gray,"expr -> expr - term | term
 term -> term * factor | factor
-factor -> digit | ( expr )",1.0,0.9545454545454546,True,False,1.4934327602386475
+factor -> digit | ( expr )",1.0,0.9545454545454546,True,False,0.8315448760986328
 case_049.png,"stmt -> if expr then stmt | other
 expr -> id | num",statements,times-bold,22,->,clean,"stmt -> if expr then stmt | other
-expr -> id | num",1.0,1.0,True,True,1.0064969062805176
-case_050.png,c(c|1)*1,regex,sans,18,→,clean,c(c]1)*1,0.875,1.0,False,True,0.44329404830932617
+expr -> id | num",1.0,1.0,True,True,0.5256850719451904
+case_050.png,c(c|1)*1,regex,sans,18,→,clean,c(c]1)*1,0.875,1.0,False,True,0.23714590072631836
 case_051.png,"T -> T - S | S
 E -> E - X | X
 F -> ( E ) | id",expression,mono,28,→,blur,"T -> T-S|S
 F -> E-X |X
-F -> (EE) | id",0.9259259259259259,0.6666666666666667,False,False,1.3882765769958496
+F -> (EE) | id",0.9259259259259259,0.6666666666666667,False,False,0.8256964683532715
 case_052.png,"R -> S R'
 T' -> / R T' | ε
 E -> ( R ) | id",ll1_epsilon,serif,15,->,jpeg,"R -> SR'
 T -> Y of RATE ve
-E -> (R)|id",0.7037037037037037,0.8518518518518519,False,False,1.2610852718353271
+E -> (R)|id",0.7037037037037037,0.8518518518518519,False,False,0.7635533809661865
 case_053.png,"A -> i R t A | i R t A e A | c
 A -> a",dangling_else,serif,22,->,clean,"A -> iRtA|iRtAeA|c
-A -> a",1.0,0.9523809523809523,True,False,0.9068655967712402
-case_054.png,X -> X - X | X * X | ( X ) | d,ambiguous,times,18,→,clean,X -> X-X|X*X|(X)Id,0.9375,0.75,False,False,0.5578806400299072
+A -> a",1.0,0.9523809523809523,True,False,0.48258543014526367
+case_054.png,X -> X - X | X * X | ( X ) | d,ambiguous,times,18,→,clean,X -> X-X|X*X|(X)Id,0.9375,0.75,False,False,0.25572633743286133
 case_055.png,"T -> S b | d
 Y -> Y b | T c | ε",left_recursion,times-bold,28,→,gray,"T -> Sblid
-Y -> YbiTcle",0.7222222222222222,0.5555555555555556,False,False,0.9325370788574219
+Y -> YbiTcle",0.7222222222222222,0.5555555555555556,False,False,0.5530068874359131
 case_056.png,"B -> d c T | d c X
 A -> b | ε
 R -> b R | d",left_factoring,serif,22,→,blur,"B -> dc T|dcxX
 A -> ble
-R -> bR{d",0.84,0.76,False,False,1.1588435173034668
+R -> bR{d",0.84,0.76,False,False,0.7512574195861816
 case_057.png,"E -> a E d E | X
 E -> a E | ε",nested,times-bold,15,->,clean,"E -> aEdE|X
-E -> aEle",0.8823529411764706,0.7058823529411764,False,False,0.9499025344848633
+E -> aEle",0.8823529411764706,0.7058823529411764,False,False,0.5464468002319336
 case_058.png,"expr -> expr + term | term
 term -> term / factor | factor
 factor -> digit | ( expr )",words,sans,18,->,gray,"expr -> = expr + term | term
 term -> _—_— term / factor | factor
-factor -> digit | ( expr )",0.9242424242424242,0.9848484848484849,False,False,1.2647490501403809
+factor -> digit | ( expr )",0.9242424242424242,0.9848484848484849,False,False,0.7551836967468262
 case_059.png,"stmt -> if expr then stmt | other
 expr -> id | num",statements,times,22,→,gray,"stmt -> if expr then stmt | other
-expr -> id | num",1.0,0.9230769230769231,True,False,0.8622541427612305
-case_060.png,c(c|0)*0,regex,mono,22,->,gray,c(c|0) *0,1.0,0.875,True,False,0.5438144207000732
+expr -> id | num",1.0,0.9230769230769231,True,False,0.4852004051208496
+case_060.png,c(c|0)*0,regex,mono,22,->,gray,c(c|0) *0,1.0,0.875,True,False,0.26334333419799805
 case_061.png,"T -> T * A | A
 S -> S / Y | Y
 B -> ( R ) | id",expression,times-bold,15,->,clean,"T -> T*A|A
 S -> S/Y|Y
-B -> (R)lid",0.962962962962963,0.8888888888888888,False,False,0.87508225440979
+B -> (R)lid",0.962962962962963,0.8888888888888888,False,False,0.7106363773345947
 case_062.png,"S -> F S'
 B' -> - A B' | ε
 T -> ( S ) | id",ll1_epsilon,serif,22,→,blur,"S -> FS'
 B -> -AB'le
-T -> (S)| id",0.8888888888888888,0.6666666666666667,False,False,0.941474199295044
+T -> (S)| id",0.8888888888888888,0.6666666666666667,False,False,0.7748997211456299
 case_063.png,"S -> i Y t S | i Y t S e S | c
 S -> c",dangling_else,serif,18,->,clean,"S -> iYtS]JiytSeS|c
-S -> Cc",0.8095238095238095,1.0,False,True,0.5884194374084473
-case_064.png,S -> S - S | S * S | ( S ) | d,ambiguous,mono,15,→,clean,Ss -> . S§-S | ]S*S | [ ( S ) ] | d,0.625,0.6875,False,False,0.32097530364990234
+S -> Cc",0.8095238095238095,1.0,False,True,0.5704770088195801
+case_064.png,S -> S - S | S * S | ( S ) | d,ambiguous,mono,15,→,clean,Ss -> . S§-S | ]S*S | [ ( S ) ] | d,0.625,0.6875,False,False,0.2772400379180908
 case_065.png,"X -> S d | c
 A -> A d | X b | ε",left_recursion,mono,22,->,blur,"X -> >SdtI|c
-A -> >Ad|xXblfe",0.5555555555555556,0.7777777777777778,False,False,0.5472643375396729
+A -> >Ad|xXblfe",0.5555555555555556,0.7777777777777778,False,False,0.542971134185791
 case_066.png,"Y -> c b R | c b F
 A -> a | ε
 X -> c X | d",left_factoring,times-bold,28,→,jpeg,"Y -> cbRIicbF
 A -> ale
-xX -> cXld",0.76,0.64,False,False,0.7866137027740479
+xX -> cXld",0.76,0.64,False,False,0.7723937034606934
 case_067.png,"S -> b S c S | Y
 A -> c A | ε",nested,serif,22,->,clean,"S -> bScS|/Y
-A -> cAle",0.8235294117647058,0.8823529411764706,False,False,0.5397782325744629
+A -> cAle",0.8235294117647058,0.8823529411764706,False,False,0.5345635414123535
 case_068.png,"expr -> expr + term | term
 term -> term / factor | factor
 factor -> digit | ( expr )",words,sans,18,->,clean,"expr -> expr + term | term
 term -> term/ factor | factor
-factor -> digit | ( expr )",1.0,0.9696969696969697,False,False,0.8387069702148438
+factor -> digit | ( expr )",1.0,0.9696969696969697,False,False,0.8045260906219482
 case_069.png,"stmt -> if expr then stmt | other
 expr -> id | num",statements,sans,28,->,gray,"stmt -> if expr then stmt | other
-expr -> id | num",1.0,0.9487179487179487,True,False,0.578005313873291
-case_070.png,(0a|a)*0?,regex,times,15,->,clean,(Oala)*0?,0.7777777777777778,0.7777777777777778,False,False,0.2917313575744629
+expr -> id | num",1.0,0.9487179487179487,True,False,0.53104567527771
+case_070.png,(0a|a)*0?,regex,times,15,->,clean,(Oala)*0?,0.7777777777777778,0.7777777777777778,False,False,0.2348027229309082
 case_071.png,"B -> B * A | A
 F -> F * T | T
 X -> ( F ) | id",expression,serif,15,->,gray,"B -> B*¥A|A
 F -> F*T|T
-X -> (F)|]id",0.9259259259259259,0.962962962962963,False,False,0.7917118072509766
+X -> (F)|]id",0.9259259259259259,0.962962962962963,False,False,0.7370052337646484
 case_072.png,"Y -> E Y'
 E' -> * R E' | ε
 A -> ( R ) | id",ll1_epsilon,times-bold,22,->,gray,"Y -> EY'
 E' -> *RE'le
-A -> (R)lid",0.8888888888888888,0.8888888888888888,False,False,0.8850448131561279
+A -> (R)lid",0.8888888888888888,0.8888888888888888,False,False,0.8358783721923828
 case_073.png,"Y -> i F t Y | i F t Y e Y | d
 X -> c",dangling_else,times-bold,18,->,clean,"Y -> iFtYliFtYeYld
-X -> ¢c",0.8571428571428572,0.7619047619047619,False,False,0.5616581439971924
-case_074.png,F -> F * F | F / F | ( F ) | b,ambiguous,sans,18,->,clean,F -> F*F|F/FI[(F)|b,0.875,0.875,False,False,0.26732850074768066
+X -> ¢c",0.8571428571428572,0.7619047619047619,False,False,0.4932060241699219
+case_074.png,F -> F * F | F / F | ( F ) | b,ambiguous,sans,18,->,clean,F -> F*F|F/FI[(F)|b,0.875,0.875,False,False,0.2741975784301758
 case_075.png,"R -> A c | d
 E -> E d | T b | ε",left_recursion,sans,15,→,gray,"R -> Ac|d
-E -> . Ed)|Tbie",0.7777777777777778,0.7222222222222222,False,False,0.5606255531311035
+E -> . Ed)|Tbie",0.7777777777777778,0.7222222222222222,False,False,0.4859452247619629
 case_076.png,"T -> a d B | a d Y
 R -> c | ε
 T -> c T | b",left_factoring,times,18,→,gray,"T -> adBlad Y
 R -> cle
-T -> c Tlb",0.84,0.6,False,False,0.7967193126678467
+T -> c Tlb",0.84,0.6,False,False,0.7369301319122314
 case_077.png,"X -> d X c X | Y
 X -> d X | ε",nested,serif,22,->,jpeg,"xX -> . dXeX|/Y
-X -> dX|e",0.7058823529411764,0.8235294117647058,False,False,0.569591760635376
+X -> dX|e",0.7058823529411764,0.8235294117647058,False,False,0.4934394359588623
 case_078.png,"expr -> expr * term | term
 term -> term * factor | factor
 factor -> digit | ( expr )",words,sans,15,->,gray,"expr -> — expr * term | term
 term -> _ term * factor | factor
-factor -> digit \ ( expr )",0.9545454545454546,0.9848484848484849,False,False,0.8696537017822266
+factor -> digit \ ( expr )",0.9545454545454546,0.9848484848484849,False,False,0.867344856262207
 case_079.png,"stmt -> if expr then stmt | other
 expr -> id | num",statements,sans,18,→,jpeg,"stmt -> if expr then stmt | other
-expr -> id | num",1.0,0.8974358974358975,True,False,0.5546267032623291
-case_080.png,1(1|b)*b,regex,mono,28,→,blur,1(1]b)*b,0.875,0.875,False,False,0.28094053268432617
+expr -> id | num",1.0,0.8974358974358975,True,False,0.5586528778076172
+case_080.png,1(1|b)*b,regex,mono,28,→,blur,1(1]b)*b,0.875,0.875,False,False,0.2678649425506592
 case_081.png,"Y -> Y * A | A
 B -> B - T | T
 A -> ( T ) | id",expression,mono,18,→,gray,"Y -> Y* A|A
 B -> B-T|T
-A -> (T) | id",1.0,0.7777777777777778,True,False,0.8154690265655518
+A -> (T) | id",1.0,0.7777777777777778,True,False,0.7509312629699707
 case_082.png,"S -> E S'
 S' -> - T S' | ε
 X -> ( A ) | id",ll1_epsilon,times-bold,15,→,clean,"S -> E S'
 Ss' -> -TS' le
-X -> (A )lid",0.8518518518518519,0.5555555555555556,False,False,0.759502649307251
+X -> (A )lid",0.8518518518518519,0.5555555555555556,False,False,0.7139327526092529
 case_083.png,"X -> i T t X | i T t X e X | a
 B -> a",dangling_else,sans,28,→,clean,"X -> iTtX|iTtXeX|la
-B -> a",0.9523809523809523,0.8095238095238095,False,False,0.521397590637207
-case_084.png,X -> X - X | X / X | ( X ) | b,ambiguous,times,28,→,gray,xX -> X-X | X/X | ( X ) Ib,0.875,0.75,False,False,0.29692935943603516
+B -> a",0.9523809523809523,0.8095238095238095,False,False,0.5038285255432129
+case_084.png,X -> X - X | X / X | ( X ) | b,ambiguous,times,28,→,gray,xX -> X-X | X/X | ( X ) Ib,0.875,0.75,False,False,0.28559327125549316
 case_085.png,"F -> R a | d
 F -> F b | S c | ε",left_recursion,sans,18,→,clean,"F -> Rald
-F -> Fbo|Scle",0.7777777777777778,0.6666666666666667,False,False,0.5183877944946289
+F -> Fbo|Scle",0.7777777777777778,0.6666666666666667,False,False,0.5003132820129395
 case_086.png,"F -> c b E | c b R
 F -> a | ε
 T -> c T | d",left_factoring,times,15,→,clean,"F -> cbEIcbR
 F -> ale
-T -> cTld",0.84,0.6,False,False,0.8225564956665039
+T -> cTld",0.84,0.6,False,False,0.7559447288513184
 case_087.png,"F -> a F d F | B
 R -> c R | ε",nested,times-bold,15,→,jpeg,"F -> aFdF|B
-R -> eRie",0.8235294117647058,0.5882352941176471,False,False,0.5310711860656738
+R -> eRie",0.8235294117647058,0.5882352941176471,False,False,0.49384522438049316
 case_088.png,"expr -> expr - term | term
 term -> term + factor | factor
 factor -> digit | ( expr )",words,sans,28,->,gray,"expr -> expr - term | term
 term -> term + factor | factor
-factor -> digit | ( expr )",1.0,0.9545454545454546,True,False,0.8129000663757324
+factor -> digit | ( expr )",1.0,0.9545454545454546,True,False,0.8137485980987549
 case_089.png,"stmt -> if expr then stmt | other
 expr -> id | num",statements,times,18,->,clean,"stmt -> if expr then stmt | other
-expr -> id | num",1.0,0.9743589743589743,True,False,0.6376919746398926
-case_090.png,(d|a)*daa,regex,sans,15,->,clean,(dja)*daa,0.8888888888888888,0.8888888888888888,False,False,0.271409273147583
+expr -> id | num",1.0,0.9743589743589743,True,False,0.5309507846832275
+case_090.png,(d|a)*daa,regex,sans,15,->,clean,(dja)*daa,0.8888888888888888,0.8888888888888888,False,False,0.24515271186828613
 case_091.png,"A -> A / X | X
 S -> S / Y | Y
 T -> ( Y ) | id",expression,sans,15,→,blur,"A -> A/X|X
 S -> S/Y|Y
-T -> (Y)J|id",0.962962962962963,0.8518518518518519,False,False,0.8020415306091309
+T -> (Y)J|id",0.962962962962963,0.8518518518518519,False,False,0.7509315013885498
 case_092.png,"B -> A B'
 X' -> * Y X' | ε
 R -> ( A ) | id",ll1_epsilon,mono,15,→,jpeg,"B -> A B'
 K -> P SEN one
-R -> . (A) | id",0.6296296296296297,0.5185185185185186,False,False,0.7870566844940186
+R -> . (A) | id",0.6296296296296297,0.5185185185185186,False,False,0.7489769458770752
 case_093.png,"S -> i A t S | i A t S e S | c
 Y -> d",dangling_else,mono,22,→,clean,"S -> iAtS|iaAtSeS|le
-Y -> d",0.8571428571428572,0.7619047619047619,False,False,0.49984025955200195
-case_094.png,S -> S * S | S / S | ( S ) | b,ambiguous,times,22,->,jpeg,S -> 8S *#SUS/S 10S) Lb,0.625,0.5625,False,False,0.26989293098449707
+Y -> d",0.8571428571428572,0.7619047619047619,False,False,0.5009071826934814
+case_094.png,S -> S * S | S / S | ( S ) | b,ambiguous,times,22,->,jpeg,S -> 8S *#SUS/S 10S) Lb,0.625,0.5625,False,False,0.2873549461364746
 case_095.png,"Y -> X d | a
 R -> R a | S d | ε",left_recursion,times-bold,15,→,clean,"Y -> Xdla
-R -> RalSdle",0.7777777777777778,0.5555555555555556,False,False,0.5290563106536865
+R -> RalSdle",0.7777777777777778,0.5555555555555556,False,False,0.478731632232666
 case_096.png,"T -> c d R | c d B
 Y -> c | ε
 X -> b X | a",left_factoring,sans,22,→,clean,"T -> cdR|cdB
 Y -> cle
-X -> bX la",0.88,0.72,False,False,0.7436695098876953
+X -> bX la",0.88,0.72,False,False,0.6347601413726807
 case_097.png,"A -> a A b A | F
 T -> a T | ε",nested,times,15,→,jpeg,"A -> aAbA|F
-T -> aTle",0.8823529411764706,0.5882352941176471,False,False,0.479081392288208
+T -> aTle",0.8823529411764706,0.5882352941176471,False,False,0.43512725830078125
 case_098.png,"expr -> expr - term | term
 term -> term - factor | factor
 factor -> digit | ( expr )",words,sans,28,->,gray,"expr -> expr - term | term
 term -> term - factor | factor
-factor -> digit | ( expr )",1.0,0.9545454545454546,True,False,0.7102644443511963
+factor -> digit | ( expr )",1.0,0.9545454545454546,True,False,0.6358006000518799
 case_099.png,"stmt -> if expr then stmt | other
 expr -> id | num",statements,serif,22,->,clean,"stmt -> if expr then stmt | other
-expr -> id | num",1.0,1.0,True,True,0.47744250297546387
-case_100.png,(1*|c*)*,regex,times-bold,28,->,gray,(1*|c*)*,1.0,0.375,True,False,0.23018121719360352
+expr -> id | num",1.0,1.0,True,True,0.47388696670532227
+case_100.png,(1*|c*)*,regex,times-bold,28,->,gray,(1*|c*)*,1.0,0.375,True,False,0.21606659889221191
