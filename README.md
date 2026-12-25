@@ -201,7 +201,6 @@ The screenshot reader is tested on 100 synthetic grammar and regex images with k
 See the **[OCR accuracy report](docs/ocr_report.md)** for results, charts and common mistakes.
 
 ```bash
-pip install -r requirements-dev.txt
 python ocr_eval/generate.py    # recreate the test images
 python ocr_eval/evaluate.py    # score them and rewrite the report
 ```
